@@ -1,0 +1,8 @@
+.DS_Store
+__pycache__/
+*.pyc
+*.o
+*.elf
+*.bin
+jar_runner/build/
+jar_runner/frames/
