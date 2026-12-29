@@ -1,0 +1,6 @@
+tools/
+projects/
+reports/
+screenshots/
+logs/
+__pycache__/

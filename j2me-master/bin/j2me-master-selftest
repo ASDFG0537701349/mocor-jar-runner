@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+root="$(cd -P "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+exec "$root/tools/venv/bin/python" "$root/tests/test_e2e.py" "$@"

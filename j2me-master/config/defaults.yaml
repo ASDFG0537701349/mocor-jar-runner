@@ -1,0 +1,16 @@
+# General test settings, never a device profile. Override per scenario, per project or on the CLI.
+# Resolution used only when the JAR itself declares nothing (reported as an assumption).
+fallback_resolution: [240, 320]
+boot_wait_ms: 2500          # after launch, before the first screenshot
+key_hold_ms: 120
+after_key_ms: 350
+step_timeout_ms: 15000      # a harness command that does not answer within this = hang
+heap_mb: 64
+# Emulated apps run unsandboxed in a JVM. This sends their HTTP/socket traffic to a dead local
+# proxy so a test run does not talk to real servers. It is not a security boundary.
+block_network: true
+visual:
+  pixel_tolerance: 8        # per-channel difference ignored (0-255)
+  warn_percent: 0.1         # changed pixels above this => WARNING
+  fail_percent: 5.0         # changed pixels above this => FAIL
+  min_ssim: 0.90            # below this => FAIL

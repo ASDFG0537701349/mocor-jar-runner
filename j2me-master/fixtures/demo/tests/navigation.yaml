@@ -1,0 +1,27 @@
+name: navigation
+resolution: 240x320
+steps:
+  - launch:
+  - screenshot: menu
+  - key: DOWN
+  - expect_change:
+  - key: UP
+  - key: OK
+  - expect_change:
+  - screenshot: canvas
+  - key: RIGHT
+  - key: DOWN
+  - expect_change:
+  - long_key: {key: "5", ms: 600}
+  - screenshot: moved
+  - key: SOFT_LEFT       # FreeJ2ME puts a single Command on the left soft key
+  - expect_change:
+  - screenshot: returned
+  - keys: [DOWN, OK]
+  - screenshot: text
+  - key: SOFT_LEFT
+  - keys: [DOWN, OK]
+  - screenshot: counter
+  - key: SOFT_LEFT
+  - keys: [DOWN, OK]
+  - expect_terminated:

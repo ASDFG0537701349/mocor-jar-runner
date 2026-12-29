@@ -1,0 +1,9 @@
+name: HelloApp
+encoding: UTF-8
+manifest:
+  MIDlet-Name: HelloApp
+  MIDlet-Version: 1.0.0
+  MIDlet-Vendor: me
+  MIDlet-1: HelloApp,,HelloMIDlet
+  MicroEdition-Configuration: CLDC-1.1
+  MicroEdition-Profile: MIDP-2.0

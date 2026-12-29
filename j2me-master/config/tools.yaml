@@ -1,0 +1,31 @@
+# Pinned third-party tools. Downloaded by scripts/setup.sh into tools/ (git-ignored, isolated).
+# sha256: publisher checksum where the publisher offers one, otherwise recorded on first
+# download into config/tools.lock.json and enforced from then on.
+freej2me_commit: c9bfe27959ddffad14b4385ca8d02f2b0ba41c7a
+jdk8:
+  linux-aarch64:
+    url: https://github.com/adoptium/temurin8-binaries/releases/download/jdk8u514-b01/OpenJDK8U-jdk_aarch64_linux_hotspot_8u514b01.tar.gz
+    sha256: 41e3284f630ba8d3543e7f7395ae433406bedff926c23ce70a97373aa8930f92
+  macos-aarch64:
+    url: https://cdn.azul.com/zulu/bin/zulu8.98.0.201-ca-jdk8.0.514-macosx_aarch64.tar.gz
+    sha256: 792935f732653f5c4fd4cdc68e3ade65cb1fa1fda6b6769fc5dd8098b330b298
+jdk17:
+  linux-aarch64:
+    url: https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_aarch64_linux_hotspot_17.0.21.1_2.tar.gz
+    sha256: 1d808f4b558e9de63d8ba3ead21ffc8b9de204894eff3c19d52c1480aa17cc58
+  macos-aarch64:
+    url: https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_aarch64_mac_hotspot_17.0.21.1_2.tar.gz
+    sha256: 2a88ccb044a8fb00957be93245da6357c11b55717511509d147cbcc5d93b2109
+sporeflower:
+  linux-aarch64:
+    url: https://github.com/hourianto/sporeflower/releases/download/v2026.12.11.55.1/sporeflower-linux-arm64.tar.gz
+  macos-aarch64:
+    url: https://github.com/hourianto/sporeflower/releases/download/v2026.12.11.55.1/sporeflower-macos-arm64.tar.gz
+proguard:
+  url: https://github.com/Guardsquare/proguard/releases/download/v7.10.0/proguard-7.10.0.zip
+jars:
+  cldcapi11: https://repo1.maven.org/maven2/org/microemu/cldcapi11/2.0.4/cldcapi11-2.0.4.jar
+  midpapi20: https://repo1.maven.org/maven2/org/microemu/midpapi20/2.0.4/midpapi20-2.0.4.jar
+  cfr: https://repo1.maven.org/maven2/org/benf/cfr/0.152/cfr-0.152.jar
+  vineflower: https://repo1.maven.org/maven2/org/vineflower/vineflower/1.12.0/vineflower-1.12.0.jar
+  procyon: https://github.com/mstrobel/procyon/releases/download/v0.6.0/procyon-decompiler-0.6.0.jar

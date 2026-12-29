@@ -1,0 +1,6 @@
+name: smoke
+steps:
+  - launch:
+  - key: OK
+  - expect_change:
+  - screenshot: pressed

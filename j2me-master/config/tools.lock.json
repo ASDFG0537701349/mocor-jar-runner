@@ -1,0 +1,11 @@
+{
+ "https://github.com/Guardsquare/proguard/releases/download/v7.10.0/proguard-7.10.0.zip": "5aa88c434766a057a2ead3412acc01022bb444f9f1bfbae690a1d48b2006b242",
+ "https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_aarch64_linux_hotspot_17.0.21.1_2.tar.gz": "1d808f4b558e9de63d8ba3ead21ffc8b9de204894eff3c19d52c1480aa17cc58",
+ "https://github.com/adoptium/temurin8-binaries/releases/download/jdk8u514-b01/OpenJDK8U-jdk_aarch64_linux_hotspot_8u514b01.tar.gz": "41e3284f630ba8d3543e7f7395ae433406bedff926c23ce70a97373aa8930f92",
+ "https://github.com/hourianto/sporeflower/releases/download/v2026.12.11.55.1/sporeflower-linux-arm64.tar.gz": "af2ba7e66d11ccdc5be7d7b4f79560ffce499a018ebf0dd95af43e856aa377cd",
+ "https://github.com/mstrobel/procyon/releases/download/v0.6.0/procyon-decompiler-0.6.0.jar": "821da96012fc69244fa1ea298c90455ee4e021434bc796d3b9546ab24601b779",
+ "https://repo1.maven.org/maven2/org/benf/cfr/0.152/cfr-0.152.jar": "f686e8f3ded377d7bc87d216a90e9e9512df4156e75b06c655a16648ae8765b2",
+ "https://repo1.maven.org/maven2/org/microemu/cldcapi11/2.0.4/cldcapi11-2.0.4.jar": "f86f41bfb4097e4bd9cdfeca528960f6977cbda0f5785342adef9909a6a3baef",
+ "https://repo1.maven.org/maven2/org/microemu/midpapi20/2.0.4/midpapi20-2.0.4.jar": "b7f6ed5e0344c7000643ecc114e6edff3587e8e77face546af0e12ffd6dbe826",
+ "https://repo1.maven.org/maven2/org/vineflower/vineflower/1.12.0/vineflower-1.12.0.jar": "1dfcfe974395734fa467ce620661c7623d05ba83670de0529b1fbd63ff548b9d"
+}
