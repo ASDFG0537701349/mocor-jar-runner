@@ -181,8 +181,8 @@ int main(int argc, char **argv)
         else {
             uint32_t v = keyval(k); if (c > 2) hold = (uint32_t)atoi(n);
             add(at, 0xFA00 | v, 0);
-            if (hold >= 700) { add(at + 700, 0xFC00 | v, 0); for (uint32_t r = 900; r < hold; r += 200) add(at + r, 0xFE00 | v, 0); add(at + hold, 0xFD00 | v, 0); }
-            else add(at + hold, 0xFB00 | v, 0);
+            if (hold >= 700) { add(at + 700, 0xFB00 | v, 0); for (uint32_t r = 900; r < hold; r += 200) add(at + r, 0xFE00 | v, 0); add(at + hold, 0xFD00 | v, 0); }
+            else add(at + hold, 0xFC00 | v, 0);
         }
     }
     mergesort(ev, (size_t)nev, sizeof ev[0], cmpev);

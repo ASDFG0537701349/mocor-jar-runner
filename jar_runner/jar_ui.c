@@ -1171,18 +1171,22 @@ static uint32_t jar_proc(uint32_t win, uint32_t msg, uint32_t param)
         pal_free(a);
         return 1;
     }
-    /* Key messages: 0xFA00 pressed, 0xFB00 released, 0xFC00 long press, 0xFD00 released after a long press,
-     * 0xFE00 repeat (key still held). */
+    /* Mocor RTOS key messages:
+     *   0xFA00 = MSG_KEYDOWN (pressed)
+     *   0xFB00 = MSG_KEYLONG (long press)
+     *   0xFC00 = MSG_KEYUP (released)
+     *   0xFD00 = MSG_KEYPRESSUP (released after long press)
+     *   0xFE00 = MSG_KEYREPEAT (key still held) */
     u32 kind = msg & 0xFF00u;
     if (kind >= 0xFA00u && kind <= 0xFE00u && a->mode == M_RUN && a->vm) {
         u32 k = msg & 0xFFu;
         if (k == KEY_RED) return 0; /* always hand KEY_RED to the OS */
-        if (k == KEY_HASH && kind == 0xFC00u) { open_pause(a); return 1; }   /* long #: game menu, works even if the game hangs */
+        if (k == KEY_HASH && kind == 0xFB00u) { open_pause(a); return 1; }   /* long #: game menu, works even if the game hangs */
         s32 jk = java_key(k);
         if (!jk) return 1;
         u32 now = FN_SCI_GetTickCount(), i, f = 8;
         for (i = 0; i < 8 && a->hk[i] != k; i++) if (!a->hk[i] && f == 8) f = i;
-        int down = (kind == 0xFA00u || kind == 0xFC00u || kind == 0xFE00u);
+        int down = (kind == 0xFA00u || kind == 0xFB00u || kind == 0xFE00u);
         if (down) {
             if (i == 8) {                                   /* not held yet: deliver the press */
                 if (f == 8) return 1;
