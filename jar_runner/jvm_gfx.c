@@ -30,41 +30,47 @@ static int clip_box(const JImage *im, const JGfx *g, Box *b)
     return b->x0 < b->x1 && b->y0 < b->y1;
 }
 
-static void hspan(JImage *im, const Box *b, s32 y, s32 x0, s32 x1, u16 c)
+static void hspan(JImage *im, const Box *b, s32 y, s32 x0, s32 x1, u16 c, u8 alpha)
 {
-    if (y < b->y0 || y >= b->y1) return;
+    if (!alpha || y < b->y0 || y >= b->y1) return;
     if (x0 < b->x0) x0 = b->x0;
     if (x1 > b->x1) x1 = b->x1;
     u16 *p = im->pix + (u32)y * im->w;
-    for (s32 x = x0; x < x1; x++) p[x] = c;
+    if (alpha >= 255) {
+        for (s32 x = x0; x < x1; x++) p[x] = c;
+    } else {
+        for (s32 x = x0; x < x1; x++) p[x] = blend565(p[x], c, alpha);
+    }
 }
 
-static inline void plot(JImage *im, const Box *b, s32 x, s32 y, u16 c)
+static inline void plot(JImage *im, const Box *b, s32 x, s32 y, u16 c, u8 alpha)
 {
-    if (x >= b->x0 && x < b->x1 && y >= b->y0 && y < b->y1) im->pix[(u32)y * im->w + (u32)x] = c;
+    if (!alpha || x < b->x0 || x >= b->x1 || y < b->y0 || y >= b->y1) return;
+    u32 idx = (u32)y * im->w + (u32)x;
+    im->pix[idx] = (alpha >= 255) ? c : blend565(im->pix[idx], c, alpha);
 }
 
 void gfx_fill_rect(JImage *im, const JGfx *g, s32 x, s32 y, s32 w, s32 h)
 {
     Box b;
-    if (w <= 0 || h <= 0 || !clip_box(im, g, &b)) return;
+    if (w <= 0 || h <= 0 || !g->alpha || !clip_box(im, g, &b)) return;
     x += g->tx; y += g->ty;
     s32 x1 = x + w, y1 = y + h;
     if (y < b.y0) y = b.y0;
     if (y1 > b.y1) y1 = b.y1;
-    for (s32 yy = y; yy < y1; yy++) hspan(im, &b, yy, x, x1, g->c565);
+    for (s32 yy = y; yy < y1; yy++) hspan(im, &b, yy, x, x1, g->c565, g->alpha);
 }
 
 void gfx_line(JImage *im, const JGfx *g, s32 x0, s32 y0, s32 x1, s32 y1)
 {
     Box b;
-    if (!clip_box(im, g, &b)) return;
+    if (!g->alpha || !clip_box(im, g, &b)) return;
     x0 += g->tx; y0 += g->ty; x1 += g->tx; y1 += g->ty;
-    if (y0 == y1) { if (x0 > x1) { s32 t = x0; x0 = x1; x1 = t; } hspan(im, &b, y0, x0, x1 + 1, g->c565); return; }
+    if (y0 == y1) { if (x0 > x1) { s32 t = x0; x0 = x1; x1 = t; } hspan(im, &b, y0, x0, x1 + 1, g->c565, g->alpha); return; }
     s32 dx = x1 > x0 ? x1 - x0 : x0 - x1, sx = x0 < x1 ? 1 : -1;
     s32 dy = -(y1 > y0 ? y1 - y0 : y0 - y1), sy = y0 < y1 ? 1 : -1, err = dx + dy;
     for (u32 guard = 0; guard < 8192; guard++) {
-        if (!g->stroke || ((guard >> 2) & 1) == 0) plot(im, &b, x0, y0, g->c565);
+        if (!g->stroke || ((guard >> 2) & 1) == 0) plot(im, &b, x0, y0, g->c565, g->alpha);
         if (x0 == x1 && y0 == y1) break;
         s32 e2 = err * 2;
         if (e2 >= dy) { err += dy; x0 += sx; }
@@ -75,7 +81,7 @@ void gfx_line(JImage *im, const JGfx *g, s32 x0, s32 y0, s32 x1, s32 y1)
 void gfx_fill_tri(JImage *im, const JGfx *g, s32 x1, s32 y1, s32 x2, s32 y2, s32 x3, s32 y3)
 {
     Box b;
-    if (!clip_box(im, g, &b)) return;
+    if (!g->alpha || !clip_box(im, g, &b)) return;
     x1 += g->tx; x2 += g->tx; x3 += g->tx; y1 += g->ty; y2 += g->ty; y3 += g->ty;
     s32 t;
     if (y1 > y2) { t = y1; y1 = y2; y2 = t; t = x1; x1 = x2; x2 = t; }
@@ -85,7 +91,7 @@ void gfx_fill_tri(JImage *im, const JGfx *g, s32 x1, s32 y1, s32 x2, s32 y2, s32
         s32 lo = x1 < x2 ? x1 : x2, hi = x1 > x2 ? x1 : x2;
         if (x3 < lo) lo = x3;
         if (x3 > hi) hi = x3;
-        hspan(im, &b, y1, lo, hi + 1, g->c565);
+        hspan(im, &b, y1, lo, hi + 1, g->c565, g->alpha);
         return;
     }
     for (s32 y = y1 < b.y0 ? b.y0 : y1; y <= y3 && y < b.y1; y++) {
@@ -94,7 +100,7 @@ void gfx_fill_tri(JImage *im, const JGfx *g, s32 x1, s32 y1, s32 x2, s32 y2, s32
         else if (y3 != y2) xb = x2 + (s32)((s64)(x3 - x2) * (y - y2) / (y3 - y2));
         else xb = x2;
         if (xa > xb) { t = xa; xa = xb; xb = t; }
-        hspan(im, &b, y, xa, xb + 1, g->c565);
+        hspan(im, &b, y, xa, xb + 1, g->c565, g->alpha);
     }
 }
 
@@ -165,7 +171,7 @@ void gfx_arc(JImage *im, const JGfx *g, s32 x, s32 y, s32 w, s32 h, s32 sa, s32 
                 s64 v = (s64)dx * dx * ry * ry + (s64)dy * dy * rx * rx;
                 if (v > (s64)rx * rx * ry * ry) continue;
                 if (aa < 360 && aa > -360 && !angle_in(iatan2(-dy * rx, dx * ry), sa, aa)) continue;
-                plot(im, &b, px, py, g->c565);
+                plot(im, &b, px, py, g->c565, g->alpha);
             }
         }
         return;
@@ -176,7 +182,7 @@ void gfx_arc(JImage *im, const JGfx *g, s32 x, s32 y, s32 w, s32 h, s32 sa, s32 
         s32 deg = a0 + span * i / steps;
         s32 px = (cx2 + (s32)(((s64)rx * icos(deg)) >> 14)) / 2;
         s32 py = (cy2 - (s32)(((s64)ry * isin(deg)) >> 14)) / 2;
-        plot(im, &b, px, py, g->c565);
+        plot(im, &b, px, py, g->c565, g->alpha);
     }
 }
 
@@ -328,10 +334,10 @@ void gfx_text(JImage *im, const JGfx *g, const u16 *s, u32 n, s32 x, s32 y, s32 
                 if (!(col & (1u << cy))) continue;
                 for (s32 yy = 0; yy < sc; yy++)
                     for (s32 xx = 0; xx < sc + bold; xx++)
-                        plot(im, &b, x + cx * sc + xx, y + cy * sc + yy, g->c565);
+                        plot(im, &b, x + cx * sc + xx, y + cy * sc + yy, g->c565, g->alpha);
             }
         }
-        if (f && (f->style & 4)) for (s32 k = 0; k < 6 * sc; k++) plot(im, &b, x + k, y + 8 * sc, g->c565);
+        if (f && (f->style & 4)) for (s32 k = 0; k < 6 * sc; k++) plot(im, &b, x + k, y + 8 * sc, g->c565, g->alpha);
         x += 6 * sc;
     }
 }

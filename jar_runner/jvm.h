@@ -185,7 +185,7 @@ typedef struct {
     u32 rgb;
     u16 c565;
     u8  stroke;
-    u8  pad;
+    u8  alpha;         /* 0..255 (255 = opaque; used by DirectGraphics ARGB) */
     jref font;
 } JGfx;
 

@@ -66,6 +66,7 @@ jref gfx_new(Jvm *vm, jref img)
     g->img = img;
     g->cw = im ? im->w : JR_SCREEN_W;
     g->ch = im ? im->h : JR_SCREEN_H;
+    g->alpha = 255u;
     return r;
 }
 
@@ -133,7 +134,7 @@ static void do_paint(Jvm *vm)
     JGfx *g = gfx_of(vm, vm->screen_gfx);
     if (!g) return;
     jr_mset(g, 0, sizeof(JGfx));
-    g->cw = JR_SCREEN_W; g->ch = JR_SCREEN_H;
+    g->cw = JR_SCREEN_W; g->ch = JR_SCREEN_H; g->alpha = 255u;
     vm_paint(vm, vm->current, vm->screen_gfx);   /* paint_done() marks the frame when it is complete */
 }
 
@@ -307,7 +308,7 @@ NAT(n_canvas_service)
     JGfx *g = gfx_of(vm, vm->screen_gfx);
     if (!g) return 0;
     jr_mset(g, 0, sizeof(JGfx));
-    g->cw = JR_SCREEN_W; g->ch = JR_SCREEN_H;
+    g->cw = JR_SCREEN_W; g->ch = JR_SCREEN_H; g->alpha = 255u;
     s32 args[2] = { vm->current, vm->screen_gfx };
     t->frames[t->fp].sp = a;
     if (thr_push(vm, t, m, args, 2)) { t->paint_fp = t->fp; vm->painting = 1; vm->paint_t0 = vm->clock_ms; }
@@ -519,6 +520,13 @@ static void set_rgb(JGfx *g, u32 c)
 {
     g->rgb = c & 0xFFFFFFu;
     g->c565 = (u16)(((c >> 8) & 0xF800u) | ((c >> 5) & 0x07E0u) | ((c >> 3) & 0x1Fu));
+    g->alpha = 255u;
+}
+static void set_argb(JGfx *g, u32 c)
+{
+    g->rgb = c & 0xFFFFFFu;
+    g->c565 = (u16)(((c >> 8) & 0xF800u) | ((c >> 5) & 0x07E0u) | ((c >> 3) & 0x1Fu));
+    g->alpha = (u8)(c >> 24);
 }
 NAT(n_g_setcolor) { G(); set_rgb(g, (u32)a[1]); return 0; }
 NAT(n_g_setcolor3)
@@ -740,12 +748,15 @@ NAT(n_du_getdg) { return 1; }
 NAT(n_du_createimg)
 {
     if (a[0] <= 0 || a[1] <= 0) return vm_throw(vm, t, "java/lang/IllegalArgumentException", 0);
-    jref r = img_new(vm, (u32)a[0], (u32)a[1], 1, 0);
+    u32 c = (u32)a[2];
+    u8 al = (u8)(c >> 24);
+    jref r = img_new(vm, (u32)a[0], (u32)a[1], 1, al < 255u ? 1 : 0);
     JImage *im = img_of(vm, r);
     if (!im) return vm_throw(vm, t, "java/lang/OutOfMemoryError", 0);
-    u32 c = (u32)a[2];
     u16 p = (u16)(((c >> 8) & 0xF800u) | ((c >> 5) & 0x07E0u) | ((c >> 3) & 0x1Fu));
-    for (u32 i = 0; i < (u32)a[0] * (u32)a[1]; i++) im->pix[i] = p;
+    u32 cnt = (u32)a[0] * (u32)a[1];
+    for (u32 i = 0; i < cnt; i++) im->pix[i] = p;
+    if (im->alpha) jr_mset(im->alpha, al, cnt);
     a[0] = r;
     return 1;
 }
@@ -760,15 +771,15 @@ NAT(n_dg_drawimage)
     gfx_blit(im, g, s, 0, 0, s->w, s->h, tr, x + g->tx, y + g->ty);
     return 0;
 }
-NAT(n_dg_setargb) { G(); set_rgb(g, (u32)a[1]); return 0; }
-NAT(n_dg_filltri) { G(); u32 sv = g->rgb; set_rgb(g, (u32)a[7]); gfx_fill_tri(im, g, a[1], a[2], a[3], a[4], a[5], a[6]); set_rgb(g, sv); return 0; }
+NAT(n_dg_setargb) { G(); set_argb(g, (u32)a[1]); return 0; }
+NAT(n_dg_filltri) { G(); u32 sv = g->rgb; u8 sa = g->alpha; set_argb(g, (u32)a[7]); gfx_fill_tri(im, g, a[1], a[2], a[3], a[4], a[5], a[6]); set_rgb(g, sv); g->alpha = sa; return 0; }
 NAT(n_dg_drawtri)
 {
     G();
-    u32 sv = g->rgb;
-    set_rgb(g, (u32)a[7]);
+    u32 sv = g->rgb; u8 sa = g->alpha;
+    set_argb(g, (u32)a[7]);
     gfx_line(im, g, a[1], a[2], a[3], a[4]); gfx_line(im, g, a[3], a[4], a[5], a[6]); gfx_line(im, g, a[5], a[6], a[1], a[2]);
-    set_rgb(g, sv);
+    set_rgb(g, sv); g->alpha = sa;
     return 0;
 }
 NAT(n_dg_fillpoly)
@@ -778,10 +789,10 @@ NAT(n_dg_fillpoly)
     s32 xo = a[2], yo = a[4], n = a[5];
     if (!xs || !ys) return nat_npe(vm, t);
     if (n < 3 || xo < 0 || yo < 0 || (u32)(xo + n) > nx || (u32)(yo + n) > ny) return 0;
-    u32 sv = g->rgb;
-    set_rgb(g, (u32)a[6]);
+    u32 sv = g->rgb; u8 sa = g->alpha;
+    set_argb(g, (u32)a[6]);
     for (s32 i = 1; i + 1 < n; i++) gfx_fill_tri(im, g, xs[xo], ys[yo], xs[xo + i], ys[yo + i], xs[xo + i + 1], ys[yo + i + 1]);
-    set_rgb(g, sv);
+    set_rgb(g, sv); g->alpha = sa;
     return 0;
 }
 NAT(n_dg_drawpoly)
@@ -791,13 +802,13 @@ NAT(n_dg_drawpoly)
     s32 xo = a[2], yo = a[4], n = a[5];
     if (!xs || !ys) return nat_npe(vm, t);
     if (n < 2 || xo < 0 || yo < 0 || (u32)(xo + n) > nx || (u32)(yo + n) > ny) return 0;
-    u32 sv = g->rgb;
-    set_rgb(g, (u32)a[6]);
+    u32 sv = g->rgb; u8 sa = g->alpha;
+    set_argb(g, (u32)a[6]);
     for (s32 i = 0; i < n; i++) gfx_line(im, g, xs[xo + i], ys[yo + i], xs[xo + (i + 1) % n], ys[yo + (i + 1) % n]);
-    set_rgb(g, sv);
+    set_rgb(g, sv); g->alpha = sa;
     return 0;
 }
-NAT(n_dg_alpha) { G(); a[0] = 255; return 1; }
+NAT(n_dg_alpha) { G(); a[0] = (s32)g->alpha; return 1; }
 NAT(n_dg_format) { a[0] = 565; return 1; }
 static u32 px_to_argb(u32 v, s32 fmt)
 {
@@ -815,24 +826,36 @@ static int dg_pixels(Jvm *vm, JThread *t, s32 *a, int is_short)
     u32 n; u8 et; void *d = arr_data(vm, a[1], &n, &et);
     s32 transp = a[2], off = a[3], scan = a[4], x = a[5], y = a[6], w = a[7], h = a[8], manip = a[9], fmt = a[10];
     if (!d) return nat_npe(vm, t);
-    if (w <= 0 || h <= 0) return 0;
-    jref tmp = img_new(vm, (u32)w, (u32)h, 0, 1);
-    JImage *ti = img_of(vm, tmp);
-    g = gfx_of(vm, a[0]); im = g ? gfx_target(vm, g) : 0;
-    d = arr_data(vm, a[1], &n, &et);
-    if (!ti || !im || !d) return 0;
+    if (w <= 0 || h <= 0 || w > 1024 || h > 1024) return 0;
+    u32 cnt = (u32)w * (u32)h;
+    u16 *tpix = (u16 *)pal_alloc(cnt * 2u);
+    u8  *talp = (u8 *)pal_alloc(cnt);
+    if (!tpix || !talp) {
+        pal_free(tpix); pal_free(talp);
+        gc_run(vm);
+        tpix = (u16 *)pal_alloc(cnt * 2u);
+        talp = (u8 *)pal_alloc(cnt);
+        if (!tpix || !talp) { pal_free(tpix); pal_free(talp); return 0; }
+        g = gfx_of(vm, a[0]); im = g ? gfx_target(vm, g) : 0;
+        d = arr_data(vm, a[1], &n, &et);
+        if (!im || !d) { pal_free(tpix); pal_free(talp); return 0; }
+    }
+    JImage ti;
+    ti.w = (u16)w; ti.h = (u16)h; ti.is_mutable = 0; ti.has_alpha = 1;
+    ti.pix = tpix; ti.alpha = talp;
     for (s32 r = 0; r < h; r++) for (s32 c = 0; c < w; c++) {
         s32 si = off + r * scan + c;
         u32 v = (si >= 0 && (u32)si < n) ? (is_short ? ((u16 *)d)[si] : ((u32 *)d)[si]) : 0;
         u32 argb = px_to_argb(v, fmt);
-        if (!transp && fmt != 4444 && fmt != 8888) argb |= 0xFF000000u;
         if (!transp) argb |= 0xFF000000u;
         u32 o = (u32)r * (u32)w + (u32)c;
-        ti->pix[o] = (u16)(((argb >> 8) & 0xF800u) | ((argb >> 5) & 0x07E0u) | ((argb >> 3) & 0x1Fu));
-        ti->alpha[o] = (u8)(argb >> 24);
+        ti.pix[o] = (u16)(((argb >> 8) & 0xF800u) | ((argb >> 5) & 0x07E0u) | ((argb >> 3) & 0x1Fu));
+        ti.alpha[o] = (u8)(argb >> 24);
     }
     s32 tr = nokia_transform(manip);
-    gfx_blit(im, g, ti, 0, 0, w, h, tr, x + g->tx, y + g->ty);
+    gfx_blit(im, g, &ti, 0, 0, w, h, tr, x + g->tx, y + g->ty);
+    pal_free(tpix);
+    pal_free(talp);
     return 0;
 }
 NAT(n_dg_pixels_s) { return dg_pixels(vm, t, a, 1); }
