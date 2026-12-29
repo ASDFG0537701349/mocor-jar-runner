@@ -2,6 +2,8 @@
  * record {handle, size}; the size comes from SFS_FindFirstFile (length @+0x18, verified). */
 #include "mocor_api.h"
 
+const GUI_LCD_DEV_INFO k_lcd_dev_main = {0u, 0u};
+
 typedef struct { SFS_HANDLE h; u32 size; } MFile;
 
 void *pal_alloc(u32 size) { return FN_SCI_ALLOCA(size ? size : 1u, "jrun", 1); }

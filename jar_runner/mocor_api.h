@@ -59,7 +59,8 @@ typedef struct { uint32_t msg_id, data; } MMI_WIN_TAB_ITEM_T;
 #define FN_SFS_FindNextFile  ((uint32_t (*)(SFS_HANDLE, SFS_FIND_DATA_T *))(0x885D5341u))
 #define FN_SFS_FindClose     ((uint32_t (*)(SFS_HANDLE))(0x885D537Fu))
 
-#define LCD_DEV_MAIN ((const GUI_LCD_DEV_INFO *)(0x88F0E68Cu))
+extern const GUI_LCD_DEV_INFO k_lcd_dev_main;
+#define LCD_DEV_MAIN (&k_lcd_dev_main)
 
 #define SFS_MODE_READ_EXIST    0x31u /* READ | OPEN_EXISTING */
 #define SFS_MODE_WRITE_CREATE  0x22u /* WRITE | CREATE_ALWAYS */
