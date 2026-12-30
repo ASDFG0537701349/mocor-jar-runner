@@ -1,5 +1,5 @@
 # jar_runner build: host harness (macOS) + ARM Thumb-2 object check for Mocor.
-CORE = jar_zip.c jvm_class.c jvm_heap.c jvm_interp.c jvm_natives.c jvm_lcdui.c jvm_screen.c jvm_date.c jvm_math.c jvm_gfx.c jvm_png.c jvm_rms.c jvm_natives_gen.c
+CORE = jar_zip.c jvm_class.c jvm_heap.c jvm_interp.c jvm_natives.c jvm_lcdui.c jvm_screen.c jvm_date.c jvm_math.c jvm_gfx.c jvm_png.c jvm_rms.c jvm_m3g.c jvm_m3g_render.c jvm_m3g_loader.c jvm_natives_gen.c
 WARN = -Wall -Wextra -Werror
 
 ARM_CC  ?= /opt/homebrew/bin/arm-none-eabi-gcc

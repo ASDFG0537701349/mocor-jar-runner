@@ -39,7 +39,7 @@ PROTECTED = {os.path.basename(p) for p in (
     "TEST_6_holybooks_plus_epub_v26_v28_menus_dr5_custom.pac",
     "TEST_6_holybooks_plus_epub_v26_v28_menus_dr5_custom_airpods.pac")}
 SRC = ["jar_zip.c", "jvm_class.c", "jvm_heap.c", "jvm_interp.c", "jvm_natives.c", "jvm_lcdui.c", "jvm_screen.c", "jvm_date.c", "jvm_math.c", "jvm_gfx.c",
-       "jvm_png.c", "jvm_rms.c", "jvm_natives_gen.c", "pal_mocor.c", "jar_ui.c", "entry.S"]
+       "jvm_png.c", "jvm_rms.c", "jvm_m3g.c", "jvm_m3g_render.c", "jvm_m3g_loader.c", "jvm_natives_gen.c", "pal_mocor.c", "jar_ui.c", "entry.S"]
 CFLAGS = ["-mcpu=cortex-a7", "-mthumb", "-mno-unaligned-access", "-Os", "-Wall", "-Wextra", "-Werror",
           "-ffreestanding", "-fno-builtin", "-fno-tree-loop-distribute-patterns", "-nostdlib", "-ffunction-sections", "-fdata-sections", "-fno-common", "-fno-merge-constants"] + os.environ.get("APP_CFLAGS", "").split()
 LFLAGS = ["-mcpu=cortex-a7", "-mthumb", "-nostdlib", "-Wl,--gc-sections",

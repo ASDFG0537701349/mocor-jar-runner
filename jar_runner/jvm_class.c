@@ -11,7 +11,8 @@ typedef struct { const char *name; s8 super; u8 kind; u8 hidden; u8 flags; } Lib
 
 enum {
     L_OBJECT, L_THROWABLE, L_EXCEPTION, L_ERROR, L_RTE, L_IOOBE, L_IOE, L_RSE, L_IAE, L_VME,
-    L_DISPLAYABLE, L_CANVAS, L_INPUTSTREAM, L_OUTPUTSTREAM, L_VECTOR, L_NUMBER, L_SCREEN, L_LAYER, L_ITEM
+    L_DISPLAYABLE, L_CANVAS, L_INPUTSTREAM, L_OUTPUTSTREAM, L_VECTOR, L_NUMBER, L_SCREEN, L_LAYER, L_ITEM,
+    L_M3G_OBJ3D, L_M3G_TR, L_M3G_NODE, L_M3G_GROUP, L_M3G_MESH, L_M3G_IB
 };
 
 static const LibCls lib_classes[] = {
@@ -35,6 +36,12 @@ static const LibCls lib_classes[] = {
     { "javax/microedition/lcdui/Screen", L_DISPLAYABLE, K_INST, 0, 0 },
     { "javax/microedition/lcdui/game/Layer", L_OBJECT, K_INST, 5, 0 },
     { "javax/microedition/lcdui/Item", L_OBJECT, K_INST, 5, 0 },
+    { "javax/microedition/m3g/Object3D", L_OBJECT, K_M3G, 0, 0 },
+    { "javax/microedition/m3g/Transformable", L_M3G_OBJ3D, K_M3G, 0, 0 },
+    { "javax/microedition/m3g/Node", L_M3G_TR, K_M3G, 0, 0 },
+    { "javax/microedition/m3g/Group", L_M3G_NODE, K_M3G, 0, 0 },
+    { "javax/microedition/m3g/Mesh", L_M3G_NODE, K_M3G, 0, 0 },
+    { "javax/microedition/m3g/IndexBuffer", L_M3G_OBJ3D, K_M3G, 0, 0 },
     /* the rest */
     { "java/lang/String", L_OBJECT, K_STR, 0, 0 },
     { "java/lang/StringBuffer", L_OBJECT, K_SB, 0, 0 },
@@ -53,6 +60,8 @@ static const LibCls lib_classes[] = {
     { "java/util/TimeZone", L_OBJECT, K_INST, 1, 0 },
     { "java/util/Hashtable", L_OBJECT, K_HASH, 0, 0 },
     { "java/util/Stack", L_VECTOR, K_VEC, 0, 0 },
+    { "java/util/Timer", L_OBJECT, K_INST, 0, 0 },
+    { "java/util/TimerTask", L_OBJECT, K_INST, 0, 0 },
     { "java/util/Enumeration", L_OBJECT, K_ENUM, 0, CF_IFACE },
     { "java/io/ByteArrayInputStream", L_INPUTSTREAM, K_IS, 0, 0 },
     { "java/io/DataInputStream", L_INPUTSTREAM, K_IS, 0, 0 },
@@ -75,6 +84,7 @@ static const LibCls lib_classes[] = {
     { "java/lang/OutOfMemoryError", L_VME, K_INST, 0, 0 },
     { "java/lang/StackOverflowError", L_VME, K_INST, 0, 0 },
     { "java/util/NoSuchElementException", L_RTE, K_INST, 0, 0 },
+    { "java/util/EmptyStackException", L_RTE, K_INST, 0, 0 },
     { "java/io/EOFException", L_IOE, K_INST, 0, 0 },
     { "java/io/UnsupportedEncodingException", L_IOE, K_INST, 0, 0 },
     { "javax/microedition/rms/RecordStoreNotFoundException", L_RSE, K_INST, 0, 0 },
@@ -107,6 +117,31 @@ static const LibCls lib_classes[] = {
     { "jr/El", L_OBJECT, K_INST, 3, 0 },
     { "javax/microedition/rms/RecordStore", L_OBJECT, K_RS, 0, 0 },
     { "javax/microedition/media/Player", L_OBJECT, K_PLAYER, 0, CF_IFACE },
+    /* JSR-184 Mobile 3D Graphics (M3G 1.1) */
+    { "javax/microedition/m3g/Graphics3D", L_OBJECT, K_M3G, 0, 0 },
+    { "javax/microedition/m3g/Transform", L_OBJECT, K_M3G, 0, 0 },
+    { "javax/microedition/m3g/Loader", L_OBJECT, K_INST, 0, 0 },
+    { "javax/microedition/m3g/RayIntersection", L_OBJECT, K_M3G, 0, 0 },
+    { "javax/microedition/m3g/Appearance", L_M3G_OBJ3D, K_M3G, 0, 0 },
+    { "javax/microedition/m3g/Material", L_M3G_OBJ3D, K_M3G, 0, 0 },
+    { "javax/microedition/m3g/PolygonMode", L_M3G_OBJ3D, K_M3G, 0, 0 },
+    { "javax/microedition/m3g/CompositingMode", L_M3G_OBJ3D, K_M3G, 0, 0 },
+    { "javax/microedition/m3g/Fog", L_M3G_OBJ3D, K_M3G, 0, 0 },
+    { "javax/microedition/m3g/Image2D", L_M3G_OBJ3D, K_M3G, 0, 0 },
+    { "javax/microedition/m3g/Background", L_M3G_OBJ3D, K_M3G, 0, 0 },
+    { "javax/microedition/m3g/VertexArray", L_M3G_OBJ3D, K_M3G, 0, 0 },
+    { "javax/microedition/m3g/VertexBuffer", L_M3G_OBJ3D, K_M3G, 0, 0 },
+    { "javax/microedition/m3g/TriangleStripArray", L_M3G_IB, K_M3G, 0, 0 },
+    { "javax/microedition/m3g/KeyframeSequence", L_M3G_OBJ3D, K_M3G, 0, 0 },
+    { "javax/microedition/m3g/AnimationController", L_M3G_OBJ3D, K_M3G, 0, 0 },
+    { "javax/microedition/m3g/AnimationTrack", L_M3G_OBJ3D, K_M3G, 0, 0 },
+    { "javax/microedition/m3g/Texture2D", L_M3G_TR, K_M3G, 0, 0 },
+    { "javax/microedition/m3g/Camera", L_M3G_NODE, K_M3G, 0, 0 },
+    { "javax/microedition/m3g/Light", L_M3G_NODE, K_M3G, 0, 0 },
+    { "javax/microedition/m3g/Sprite3D", L_M3G_NODE, K_M3G, 0, 0 },
+    { "javax/microedition/m3g/SkinnedMesh", L_M3G_MESH, K_M3G, 0, 0 },
+    { "javax/microedition/m3g/MorphingMesh", L_M3G_MESH, K_M3G, 0, 0 },
+    { "javax/microedition/m3g/World", L_M3G_GROUP, K_M3G, 0, 0 },
 };
 #define LIB_CNT ((u32)(sizeof(lib_classes) / sizeof(lib_classes[0])))
 
@@ -148,7 +183,7 @@ static int alloc_maps(JClass *c, u16 extra_inst)
 /* packages a game can depend on that this VM does not have (3D, network, vendor extensions) */
 static int api_missing(const char *n, u32 l)
 {
-    static const char pk[][24] = { "javax/microedition/m3g/", "javax/microedition/io/", "javax/wireless/", "javax/bluetooth/",
+    static const char pk[][24] = { "javax/microedition/io/", "javax/wireless/", "javax/bluetooth/",
         "com/mascotcapsule/", "com/siemens/", "com/samsung/", "com/motorola/", "com/vodafone/", "com/sprintpcs/",
         "com/jblend/", "com/sonyericsson/", "com/lge/", "com/nttdocomo/", "javax/microedition/pim/" };
     for (u32 i = 0; i < sizeof(pk) / sizeof(pk[0]); i++) {

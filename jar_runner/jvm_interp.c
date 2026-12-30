@@ -814,6 +814,21 @@ void vm_schedule(Jvm *vm, u32 max_steps)
     for (;;) {
         int ran = 0, busy = 0;   /* busy: a thread ran and did not yield */
         u32 now = vm_now(vm);
+        for (u32 ti = 0; ti < 16; ti++) {
+            if (!vm->timers[ti].active) continue;
+            if ((s32)(now - vm->timers[ti].next_ms) < 0) continue;
+            jref task = vm->timers[ti].task;
+            if (vm->timers[ti].period_ms) vm->timers[ti].next_ms = now + vm->timers[ti].period_ms;
+            else vm->timers[ti].active = 0;
+            JObject *to = obj_get(vm, task);
+            if (to && to->cls) {
+                JMethod *rm = cls_method(to->cls, "run", "()V");
+                if (rm && rm->code) {
+                    JThread *nt = thr_new(vm, 0);
+                    if (nt) { s32 arg = task; thr_push(vm, nt, rm, &arg, 1); }
+                }
+            }
+        }
         for (JThread *t = vm->threads; t; t = t->next) {
             if (t->state == TS_SLEEP && (s32)(now - t->wake_at) >= 0) t->state = TS_RUN;
             if (t->state == TS_WAIT && t->wake_at && (s32)(now - t->wake_at) >= 0) { t->state = TS_RUN; t->wait_obj = 0; }

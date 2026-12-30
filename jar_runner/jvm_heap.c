@@ -3,6 +3,7 @@
  * scanned conservatively. Collection only happens at scheduler safe points or on allocation
  * failure (natives keep extra live handles in vm->tmp_roots). */
 #include "jvm.h"
+#include "jvm_m3g.h"
 
 JObject *obj_get(Jvm *vm, jref r)
 {
@@ -89,6 +90,7 @@ static u32 kind_payload(u8 kind, const JClass *c)
         case K_PLAYER: return sizeof(JPlayer);
         case K_CLASS: return sizeof(void *);
         case K_ENUM: return sizeof(JEnum);
+        case K_M3G: return 16; /* >= sizeof(JM3gObj) on 32- and 64-bit */
         case K_STR: return 0;
         default: return (u32)c->inst_slots * 4u;
     }
@@ -187,6 +189,7 @@ static void free_ext(JObject *o)
         case K_VEC: pal_free(((JVec *)ODATA(o))->data); break;
         case K_IS: pal_free(((JStream *)ODATA(o))->buf); break;
         case K_IMG: pal_free(((JImage *)ODATA(o))->pix); pal_free(((JImage *)ODATA(o))->alpha); break;
+        case K_M3G: m3g_free_obj(o); break;
         default: break;
     }
 }
@@ -220,6 +223,8 @@ static void mark_ref(Jvm *vm, MarkCtx *mc, s32 r)
     if (mc->n < 256) mc->st[mc->n++] = r; else mc->overflow = 1;
 }
 
+static void mark_ref_cb(Jvm *vm, void *mc, s32 r) { mark_ref(vm, (MarkCtx *)mc, r); }
+
 static void mark_children(Jvm *vm, MarkCtx *mc, JObject *o)
 {
     void *d = ODATA(o);
@@ -251,6 +256,7 @@ static void mark_children(Jvm *vm, MarkCtx *mc, JObject *o)
         case K_IS: mark_ref(vm, mc, ((JStream *)d)->inner); mark_ref(vm, mc, ((JStream *)d)->arr); break;
         case K_GFX: mark_ref(vm, mc, ((JGfx *)d)->img); mark_ref(vm, mc, ((JGfx *)d)->font); break;
         case K_PLAYER: mark_ref(vm, mc, ((JPlayer *)d)->listener); break;
+        case K_M3G: m3g_mark_children(vm, mark_ref_cb, mc, o); break;
         default: break;
     }
 }
@@ -303,10 +309,11 @@ void gc_run(Jvm *vm)
         drain(vm, mc);
     }
     mark_ref(vm, mc, vm->midlet); mark_ref(vm, mc, vm->display); mark_ref(vm, mc, vm->current);
-    mark_ref(vm, mc, vm->screen_gfx); mark_ref(vm, mc, vm->alert_next);
+    mark_ref(vm, mc, vm->screen_gfx); mark_ref(vm, mc, vm->m3g_g3d); mark_ref(vm, mc, vm->alert_next);
     for (u32 i = 0; i < 4; i++) mark_ref(vm, mc, vm->sys_strings[i]);
     for (u32 i = 0; i < vm->tmp_n; i++) mark_ref(vm, mc, vm->tmp_roots[i]);
     for (u32 i = 0; i < vm->evq_n; i++) mark_ref(vm, mc, vm->evq[i]);
+    for (u32 i = 0; i < 16; i++) if (vm->timers[i].active) { mark_ref(vm, mc, vm->timers[i].timer); mark_ref(vm, mc, vm->timers[i].task); }
     drain(vm, mc);
     pal_free(mc);
 

@@ -33,7 +33,7 @@ typedef struct { u32 hash; NativeFn fn; } JNativeEnt;
 /* ---------- objects ---------- */
 enum {
     K_INST = 1, K_ARR, K_STR, K_SB, K_HASH, K_VEC, K_RAND, K_BOX, K_IMG, K_GFX, K_FONT,
-    K_IS, K_RS, K_PLAYER, K_CLASS, K_ENUM
+    K_IS, K_RS, K_PLAYER, K_CLASS, K_ENUM, K_M3G
 };
 /* array element types (JVM newarray codes) + reference */
 enum { T_BOOLEAN = 4, T_CHAR = 5, T_FLOAT = 6, T_DOUBLE = 7, T_BYTE = 8, T_SHORT = 9, T_INT = 10, T_LONG = 11, T_REF = 12 };
@@ -243,6 +243,7 @@ typedef struct Jvm {
     jref display;
     jref current;        /* current Displayable */
     jref screen_gfx;     /* Graphics for Canvas.paint */
+    jref m3g_g3d;        /* Graphics3D singleton */
     jref sys_strings[4];
     JClass *cls_object, *cls_string, *cls_class, *cls_thread, *cls_canvas, *cls_gamecanvas, *cls_throwable;
 
@@ -256,6 +257,8 @@ typedef struct Jvm {
     jref evq[16];        /* deferred events: callSerially runnables / player END_OF_MEDIA */
     u8   evq_kind[16];
     u32  evq_n;
+
+    struct { jref timer, task; u32 next_ms, period_ms; u8 active; } timers[16];
 
     jref tmp_roots[8];
     u32  tmp_n;

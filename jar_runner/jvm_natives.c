@@ -777,6 +777,7 @@ NAT(n_sys_getprop)
     else if (jr_streq(k, "microedition.configuration")) v = "CLDC-1.1";
     else if (jr_streq(k, "microedition.profiles")) v = "MIDP-2.0";
     else if (jr_streq(k, "microedition.encoding")) v = "ISO-8859-1";
+    else if (jr_streq(k, "microedition.m3g.version")) v = "1.1";
     a[0] = v ? str_from_ascii(vm, v) : 0;
     return 1;
 }
@@ -1405,3 +1406,45 @@ NAT(n_ps_println_i)
     return 0;
 }
 NAT(n_sys_out) { a[0] = inst_new(vm, cls_find_z(vm, "java/io/PrintStream")); return 1; }
+
+/* ---------------- Timer / TimerTask ---------------- */
+static void timer_add(Jvm *vm, jref timer, jref task, s64 delay_ms, s64 period_ms)
+{
+    if (!task) return;
+    if (delay_ms < 0) delay_ms = 0;
+    if (delay_ms > 600000) delay_ms = 600000;
+    if (period_ms < 0) period_ms = 0;
+    if (period_ms > 600000) period_ms = 600000;
+    for (u32 i = 0; i < 16; i++) {
+        if (!vm->timers[i].active) {
+            vm->timers[i].timer = timer;
+            vm->timers[i].task = task;
+            vm->timers[i].next_ms = vm_now(vm) + (u32)delay_ms;
+            vm->timers[i].period_ms = (u32)period_ms;
+            vm->timers[i].active = 1;
+            return;
+        }
+    }
+}
+static s64 date_delay(Jvm *vm, jref date_ref)
+{
+    JObject *o = obj_get(vm, date_ref);
+    if (!o || o->kind != K_RAND) return 0;
+    s64 target;
+    jr_mcpy(&target, ODATA(o), 8);
+    s64 now = vm->epoch_ms + (s64)vm->clock_ms;
+    return target > now ? (target - now) : 0;
+}
+NAT(n_timer_cancel)   { for (u32 i = 0; i < 16; i++) if (vm->timers[i].timer == a[0]) vm->timers[i].active = 0; return 0; }
+NAT(n_timer_sched_l)  { timer_add(vm, a[0], a[1], jl_get(a + 2), 0); return 0; }
+NAT(n_timer_sched_ll) { timer_add(vm, a[0], a[1], jl_get(a + 2), jl_get(a + 4)); return 0; }
+NAT(n_timer_sched_d)  { timer_add(vm, a[0], a[1], date_delay(vm, a[2]), 0); return 0; }
+NAT(n_timer_sched_dl) { timer_add(vm, a[0], a[1], date_delay(vm, a[2]), jl_get(a + 3)); return 0; }
+NAT(n_ttask_cancel)
+{
+    int had = 0;
+    for (u32 i = 0; i < 16; i++) if (vm->timers[i].active && vm->timers[i].task == a[0]) { vm->timers[i].active = 0; had = 1; }
+    a[0] = had;
+    return 1;
+}
+NAT(n_ttask_time) { jl_set(a, vm->epoch_ms + (s64)vm->clock_ms); return 2; }

@@ -516,14 +516,196 @@ int n_bits_same2(Jvm *vm, JThread *t, s32 *a);
 int n_dbl_isnan(Jvm *vm, JThread *t, s32 *a);
 int n_bits_same(Jvm *vm, JThread *t, s32 *a);
 int n_flt_isnan(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_g3d_get(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_g3d_bind2(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_g3d_bind4(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_g3d_release(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_g3d_setvp(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_g3d_vpx(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_g3d_vpy(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_g3d_vpw(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_g3d_vph(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_g3d_depthrange(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_g3d_clear(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_g3d_setcam(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_g3d_addlight(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_g3d_resetlights(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_g3d_render_w(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_g3d_render_n(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_g3d_render_vb(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_g3d_render_vbs(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_g3d_props(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_tr_init(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_tr_init_copy(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_tr_ident(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_tr_set_arr(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_tr_set_tr(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_tr_get(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_tr_invert(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_tr_transpose(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_tr_postmul(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_tr_postrot(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_tr_postrotq(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_tr_postscale(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_tr_posttrans(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_tr_transform_f(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_o3d_setuid(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_o3d_getuid(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_o3d_setuobj(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_o3d_getuobj(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_o3d_animate(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_o3d_addtrack(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_o3d_trackcnt(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_o3d_gettrack(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_o3d_find(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_trb_settrans(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_trb_trans(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_trb_gettrans(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_trb_setscale(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_trb_scale(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_trb_getscale(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_trb_setorient(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_trb_postrot(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_trb_prerot(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_trb_settr(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_trb_getcomp(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_node_setren(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_node_isren(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_node_setpick(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_node_ispick(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_node_setalpha(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_node_getalpha(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_node_setscope(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_node_getscope(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_node_parent(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_node_gettrto(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_grp_init(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_grp_add(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_grp_rem(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_grp_cnt(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_grp_get(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_world_init(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_world_setcam(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_world_getcam(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_world_setbg(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_world_getbg(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_cam_init(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_cam_persp(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_cam_parallel(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_cam_generic(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_cam_getproj_tr(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_light_init(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_light_setmode(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_light_getmode(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_light_setcol(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_light_getcol(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_light_setint(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_light_getint(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_light_setatt(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_light_setspot(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_light_setexp(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_va_init(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_va_set_b(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_va_set_s(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_va_vcnt(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_vb_init(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_vb_setpos(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_vb_setnorm(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_vb_setcol(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_vb_setdefc(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_vb_settex(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_vb_vcnt(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_tsa_init_exp(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_tsa_init_imp(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_ib_cnt(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_app_init(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_app_setmat(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_app_getmat(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_app_setpm(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_app_getpm(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_app_setcm(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_app_getcm(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_app_setfog(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_app_settex(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_app_gettex(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_app_setlay(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_mat_init(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_mat_setcol(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_mat_getcol(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_mat_setshin(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_mat_setvct(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_pm_init(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_pm_setcull(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_pm_setwind(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_pm_setshade(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_pm_set2side(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_pm_setpersp(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_cm_init(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_cm_setblend(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_cm_setathr(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_cm_setdtest(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_cm_setdwr(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_cm_setcwr(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_bg_init(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_bg_setcol(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_bg_getcol(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_bg_setimg(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_bg_setcc(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_bg_setdc(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_img2d_init_obj(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_img2d_init_wh(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_img2d_init_bytes(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_img2d_w(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_img2d_h(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_tex_init(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_tex_setwrap(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_tex_setfilt(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_tex_setblend(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_tex_setimg(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_tex_getimg(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_mesh_init1(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_mesh_init_arr(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_mesh_getvb(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_mesh_subcnt(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_mesh_getib(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_mesh_getapp(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_mesh_setapp(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_sk_init1(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_sk_addtr(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_sk_getskel(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_ac_init(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_ac_setspd(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_ac_setpos(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_ac_setwt(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_ac_setact(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_kf_init(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_kf_setkf(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_kf_setdur(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_kf_setrep(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_kf_setval(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_at_init(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_at_setctrl(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_at_getctrl(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_at_getseq(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_load_str(Jvm *vm, JThread *t, s32 *a);
+int n_m3g_load_bytes(Jvm *vm, JThread *t, s32 *a);
+int n_timer_cancel(Jvm *vm, JThread *t, s32 *a);
+int n_timer_sched_l(Jvm *vm, JThread *t, s32 *a);
+int n_timer_sched_ll(Jvm *vm, JThread *t, s32 *a);
+int n_timer_sched_d(Jvm *vm, JThread *t, s32 *a);
+int n_timer_sched_dl(Jvm *vm, JThread *t, s32 *a);
+int n_ttask_cancel(Jvm *vm, JThread *t, s32 *a);
+int n_ttask_time(Jvm *vm, JThread *t, s32 *a);
 
 const JNativeEnt jr_natives[] = {
+    { 0x006B0CC1u, n_m3g_bg_setimg }, /* javax/microedition/m3g/Background.setImage(Ljavax/microedition/m3g/Image2D;)V */
     { 0x010D13C8u, n_thr_current }, /* java/lang/Thread.currentThread()Ljava/lang/Thread; */
     { 0x019EF6BFu, n_g_cliph }, /* javax/microedition/lcdui/Graphics.getClipHeight()I */
     { 0x01D8CC16u, n_sys_gc }, /* java/lang/Runtime.gc()V */
     { 0x02AA594Bu, n_thr_run }, /* java/lang/Thread.run()V */
     { 0x02D0857Au, n_vec_isempty }, /* java/util/Vector.isEmpty()Z */
     { 0x031C45AEu, n_g_fillarc }, /* javax/microedition/lcdui/Graphics.fillArc(IIIIII)V */
+    { 0x031D271Bu, n_m3g_node_setren }, /* javax/microedition/m3g/Node.setRenderingEnable(Z)V */
     { 0x040C845Au, n_math_abs_d }, /* java/lang/Math.abs(D)D */
     { 0x0413EB11u, n_math_min_i }, /* java/lang/Math.min(II)I */
     { 0x047E3276u, n_g_gettx }, /* javax/microedition/lcdui/Graphics.getTranslateX()I */
@@ -534,27 +716,37 @@ const JNativeEnt jr_natives[] = {
     { 0x0577BB86u, n_display_getcur }, /* javax/microedition/lcdui/Display.getCurrent()Ljavax/microedition/lcdui/Displayable; */
     { 0x05AB76C7u, n_math_max_i }, /* java/lang/Math.max(II)I */
     { 0x05B1B9F1u, n_sb_app_ca }, /* java/lang/StringBuffer.append([C)Ljava/lang/StringBuffer; */
+    { 0x063DA814u, n_m3g_g3d_render_n }, /* javax/microedition/m3g/Graphics3D.render(Ljavax/microedition/m3g/Node;Ljavax/microedition/m3g/Transform;)V */
     { 0x072785E5u, n_cal_equals }, /* java/util/Calendar.equals(Ljava/lang/Object;)Z */
+    { 0x074BE13Cu, n_m3g_trb_setscale }, /* javax/microedition/m3g/Transformable.setScale(FFF)V */
     { 0x07A1959Au, n_sys_arraycopy }, /* java/lang/System.arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V */
     { 0x07A279B7u, n_sb_app_s }, /* java/lang/StringBuffer.append(Ljava/lang/String;)Ljava/lang/StringBuffer; */
     { 0x07DB4253u, n_vec_last }, /* java/util/Vector.lastElement()Ljava/lang/Object; */
+    { 0x07DF2934u, n_m3g_g3d_release }, /* javax/microedition/m3g/Graphics3D.releaseTarget()V */
+    { 0x0807C5D4u, n_m3g_mesh_getvb }, /* javax/microedition/m3g/Mesh.getVertexBuffer()Ljavax/microedition/m3g/VertexBuffer; */
     { 0x087A8F65u, n_g_drawline }, /* javax/microedition/lcdui/Graphics.drawLine(IIII)V */
+    { 0x089F3C13u, n_m3g_bg_setdc }, /* javax/microedition/m3g/Background.setDepthClearEnable(Z)V */
     { 0x08E2C017u, n_alert_deftime }, /* javax/microedition/lcdui/Alert.getDefaultTimeout()I */
+    { 0x08E441C6u, n_m3g_cm_setcwr }, /* javax/microedition/m3g/CompositingMode.setColorWriteEnable(Z)V */
     { 0x093D01D5u, n_ret0 }, /* javax/microedition/rms/RecordStore.listRecordStores()[Ljava/lang/String; */
     { 0x097AC60Eu, n_ps_println_s }, /* java/io/PrintStream.print(Ljava/lang/String;)V */
     { 0x098006EFu, n_dsp_listener }, /* javax/microedition/lcdui/Displayable.setCommandListener(Ljavax/microedition/lcdui/CommandListener;)V */
     { 0x099E7923u, n_re_nextid }, /* javax/microedition/rms/RecordEnumeration.nextRecordId()I */
+    { 0x09C357CDu, n_nop }, /* java/util/Timer.<init>()V */
     { 0x0A1C9170u, n_tl_setimg }, /* javax/microedition/lcdui/game/TiledLayer.setStaticTileSet(Ljavax/microedition/lcdui/Image;II)V */
     { 0x0A21FB76u, n_nop }, /* com/nokia/mid/sound/Sound.setSoundListener(Lcom/nokia/mid/sound/SoundListener;)V */
     { 0x0A7DA819u, n_vec_isempty }, /* java/util/Stack.empty()Z */
     { 0x0ABFD6DEu, n_is_read_bii }, /* java/io/InputStream.read([BII)I */
     { 0x0ADBFAB3u, n_nop }, /* java/io/OutputStream.close()V */
     { 0x0B106482u, n_sb_delete }, /* java/lang/StringBuffer.delete(II)Ljava/lang/StringBuffer; */
+    { 0x0B7DE826u, n_m3g_g3d_bind2 }, /* javax/microedition/m3g/Graphics3D.bindTarget(Ljava/lang/Object;)V */
     { 0x0BB8A6F5u, n_alert_settext }, /* javax/microedition/lcdui/Alert.setString(Ljava/lang/String;)V */
     { 0x0BDC22C9u, n_gauge_setmax }, /* javax/microedition/lcdui/Gauge.setMaxValue(I)V */
+    { 0x0C6E82CBu, n_m3g_grp_cnt }, /* javax/microedition/m3g/Group.getChildCount()I */
     { 0x0CB45B4Du, n_font_charwidth }, /* javax/microedition/lcdui/Font.charWidth(C)I */
     { 0x0CBB7C36u, n_nsnd_init }, /* com/nokia/mid/sound/Sound.init(IJ)V */
     { 0x0CBDBD41u, n_cmd_type }, /* javax/microedition/lcdui/Command.getCommandType()I */
+    { 0x0CD80434u, n_m3g_kf_init }, /* javax/microedition/m3g/KeyframeSequence.<init>(III)V */
     { 0x0CE806E0u, n_ret0 }, /* javax/microedition/lcdui/Canvas.hasPointerEvents()Z */
     { 0x0D830F1Eu, n_ch_img }, /* javax/microedition/lcdui/List.getImage(I)Ljavax/microedition/lcdui/Image; */
     { 0x0D8FE805u, n_rs_close }, /* javax/microedition/rms/RecordStore.closeRecordStore()V */
@@ -565,23 +757,30 @@ const JNativeEnt jr_natives[] = {
     { 0x0E446480u, n_str_upper }, /* java/lang/String.toUpperCase()Ljava/lang/String; */
     { 0x0E512CBDu, n_thw_getmsg }, /* java/lang/Throwable.getMessage()Ljava/lang/String; */
     { 0x0E60A389u, n_os_write_bii }, /* java/io/OutputStream.write([BII)V */
+    { 0x0E8DCAFEu, n_m3g_ac_setpos }, /* javax/microedition/m3g/AnimationController.setPosition(FI)V */
     { 0x0ECE3B25u, n_vol_get }, /* javax/microedition/media/control/VolumeControl.getLevel()I */
     { 0x0EE033F3u, n_form_set }, /* javax/microedition/lcdui/Form.set(ILjavax/microedition/lcdui/Item;)V */
     { 0x0F8E542Bu, n_dis_ushort }, /* java/io/DataInputStream.readChar()C */
+    { 0x0FF20CB9u, n_m3g_grp_add }, /* javax/microedition/m3g/Group.addChild(Ljavax/microedition/m3g/Node;)V */
     { 0x0FF2679Eu, n_form_clear }, /* javax/microedition/lcdui/Form.deleteAll()V */
     { 0x10C1CFA8u, n_ch_insert }, /* javax/microedition/lcdui/List.insert(ILjava/lang/String;Ljavax/microedition/lcdui/Image;)V */
+    { 0x11579960u, n_m3g_pm_setpersp }, /* javax/microedition/m3g/PolygonMode.setPerspectiveCorrectionEnable(Z)V */
     { 0x1167522Cu, n_sp_col_sp }, /* javax/microedition/lcdui/game/Sprite.collidesWith(Ljavax/microedition/lcdui/game/Sprite;Z)Z */
     { 0x11F81AA6u, n_math_abs_i }, /* java/lang/Math.abs(I)I */
     { 0x12BD4995u, n_disp_width }, /* javax/microedition/lcdui/Displayable.getWidth()I */
     { 0x1321B8F0u, n_date_str }, /* java/util/Date.toString()Ljava/lang/String; */
+    { 0x138CB26Cu, n_m3g_node_ispick }, /* javax/microedition/m3g/Node.isPickingEnabled()Z */
     { 0x13C79C9Eu, n_nop }, /* javax/microedition/lcdui/Spacer.<init>(II)V */
     { 0x13DFC071u, n_g_setgray }, /* javax/microedition/lcdui/Graphics.setGrayScale(I)V */
     { 0x13EAFBC0u, n_img_create_wh }, /* javax/microedition/lcdui/Image.createImage(II)Ljavax/microedition/lcdui/Image; */
+    { 0x142C8951u, n_m3g_node_getscope }, /* javax/microedition/m3g/Node.getScope()I */
     { 0x1490807Au, n_ret1 }, /* javax/microedition/lcdui/Canvas.isDoubleBuffered()Z */
+    { 0x14989E0Au, n_m3g_tr_invert }, /* javax/microedition/m3g/Transform.invert()V */
     { 0x14ABCD33u, n_list_init4 }, /* javax/microedition/lcdui/List.<init>(Ljava/lang/String;I[Ljava/lang/String;[Ljavax/microedition/lcdui/Image;)V */
     { 0x14C88FC3u, n_txt_cons }, /* javax/microedition/lcdui/TextBox.getConstraints()I */
     { 0x15898D45u, n_nop }, /* javax/microedition/lcdui/Alert.setIndicator(Ljavax/microedition/lcdui/Gauge;)V */
     { 0x1589C397u, n_nop }, /* javax/microedition/lcdui/Canvas.keyReleased(I)V */
+    { 0x15BD3921u, n_m3g_node_setscope }, /* javax/microedition/m3g/Node.setScope(I)V */
     { 0x160A67F5u, n_tl_setcell }, /* javax/microedition/lcdui/game/TiledLayer.setCell(III)V */
     { 0x1620ED8Cu, n_str_compareto }, /* java/lang/String.compareTo(Ljava/lang/String;)I */
     { 0x166F2647u, n_vec_removeall }, /* java/util/Vector.removeAllElements()V */
@@ -589,10 +788,13 @@ const JNativeEnt jr_natives[] = {
     { 0x17A8A1EBu, n_ret0 }, /* javax/microedition/midlet/MIDlet.platformRequest(Ljava/lang/String;)Z */
     { 0x17DC0376u, n_ret0 }, /* javax/microedition/lcdui/Canvas.hasPointerMotionEvents()Z */
     { 0x180D4ABDu, n_cal_gettz }, /* java/util/Calendar.getTimeZone()Ljava/util/TimeZone; */
+    { 0x18A6851Eu, n_m3g_light_setmode }, /* javax/microedition/m3g/Light.setMode(I)V */
     { 0x18A7E660u, n_dis_int }, /* java/io/DataInputStream.readInt()I */
     { 0x18E4F2FCu, n_ht_contains }, /* java/util/Hashtable.containsKey(Ljava/lang/Object;)Z */
+    { 0x19623F3Au, n_m3g_mesh_init1 }, /* javax/microedition/m3g/Mesh.<init>(Ljavax/microedition/m3g/VertexBuffer;Ljavax/microedition/m3g/IndexBuffer;Ljavax/microedition/m3g/Appearance;)V */
     { 0x19ABB052u, n_sp_defcol }, /* javax/microedition/lcdui/game/Sprite.defineCollisionRectangle(IIII)V */
     { 0x19B9B66Bu, n_box_charval }, /* java/lang/Character.charValue()C */
+    { 0x19E7F4DFu, n_m3g_tex_setfilt }, /* javax/microedition/m3g/Texture2D.setFiltering(II)V */
     { 0x1A3A3300u, n_nop }, /* javax/microedition/lcdui/ChoiceGroup.setFont(ILjavax/microedition/lcdui/Font;)V */
     { 0x1ADE7095u, n_nsnd_fmts }, /* com/nokia/mid/sound/Sound.getSupportedFormats()[I */
     { 0x1B15DC8Eu, n_g_green }, /* javax/microedition/lcdui/Graphics.getGreenComponent()I */
@@ -601,6 +803,7 @@ const JNativeEnt jr_natives[] = {
     { 0x1B6CD773u, n_vec_setsize }, /* java/util/Vector.setSize(I)V */
     { 0x1BAAD4A0u, n_ch_selidx }, /* javax/microedition/lcdui/ChoiceGroup.getSelectedIndex()I */
     { 0x1BCB102Eu, n_ht_remove }, /* java/util/Hashtable.remove(Ljava/lang/Object;)Ljava/lang/Object; */
+    { 0x1BCFB5EBu, n_m3g_va_vcnt }, /* javax/microedition/m3g/VertexArray.getVertexCount()I */
     { 0x1C7639F2u, n_thr_join }, /* java/lang/Thread.join()V */
     { 0x1CC1B613u, n_dsp_getticker }, /* javax/microedition/lcdui/Displayable.getTicker()Ljavax/microedition/lcdui/Ticker; */
     { 0x1D176BD4u, n_rnd_nextlong }, /* java/util/Random.nextLong()J */
@@ -619,29 +822,39 @@ const JNativeEnt jr_natives[] = {
     { 0x201DCCE2u, n_bais_init }, /* java/io/ByteArrayInputStream.<init>([B)V */
     { 0x20B4DC58u, n_is_mark }, /* java/io/InputStream.mark(I)V */
     { 0x20B60AF7u, n_vec_last }, /* java/util/Stack.peek()Ljava/lang/Object; */
+    { 0x20E338B5u, n_m3g_tr_transpose }, /* javax/microedition/m3g/Transform.transpose()V */
     { 0x21073FEFu, n_lm_paint }, /* javax/microedition/lcdui/game/LayerManager.paint(Ljavax/microedition/lcdui/Graphics;II)V */
     { 0x2159FF16u, n_lay_setvis }, /* javax/microedition/lcdui/game/Layer.setVisible(Z)V */
+    { 0x21EEDB95u, n_m3g_tex_setwrap }, /* javax/microedition/m3g/Texture2D.setWrapping(II)V */
     { 0x222DB1F0u, n_vec_indexof_i }, /* java/util/Vector.indexOf(Ljava/lang/Object;I)I */
     { 0x229D2349u, n_rs_nextid }, /* javax/microedition/rms/RecordStore.getNextRecordID()I */
     { 0x22A4042Au, n_rs_avail }, /* javax/microedition/rms/RecordStore.getSizeAvailable()I */
     { 0x22C5BE8Au, n_enum_next }, /* java/util/Enumeration.nextElement()Ljava/lang/Object; */
     { 0x22E6A68Bu, n_canvas_service }, /* javax/microedition/lcdui/Canvas.serviceRepaints()V */
     { 0x2368AAB1u, n_rt_get }, /* java/lang/Runtime.getRuntime()Ljava/lang/Runtime; */
+    { 0x238085A1u, n_m3g_world_setbg }, /* javax/microedition/m3g/World.setBackground(Ljavax/microedition/m3g/Background;)V */
+    { 0x23BC97CAu, n_m3g_o3d_addtrack }, /* javax/microedition/m3g/Object3D.addAnimationTrack(Ljavax/microedition/m3g/AnimationTrack;)V */
     { 0x24110BC1u, n_bits_same }, /* java/lang/Float.intBitsToFloat(I)F */
     { 0x24543623u, n_cal_before }, /* java/util/Calendar.before(Ljava/lang/Object;)Z */
     { 0x245C0AB2u, n_g_red }, /* javax/microedition/lcdui/Graphics.getRedComponent()I */
+    { 0x251D0D9Bu, n_m3g_cam_generic }, /* javax/microedition/m3g/Camera.setGeneric(Ljavax/microedition/m3g/Transform;)V */
     { 0x254533CFu, n_class_forname }, /* java/lang/Class.forName(Ljava/lang/String;)Ljava/lang/Class; */
     { 0x256722E7u, n_rt_free }, /* java/lang/Runtime.freeMemory()J */
     { 0x256776F9u, n_sp_seqlen }, /* javax/microedition/lcdui/game/Sprite.getFrameSequenceLength()I */
     { 0x256EDD8Du, n_os_write }, /* java/io/DataOutputStream.writeByte(I)V */
+    { 0x25842CFCu, n_m3g_ac_init }, /* javax/microedition/m3g/AnimationController.<init>()V */
     { 0x258F1289u, n_txt_delete }, /* javax/microedition/lcdui/TextBox.delete(II)V */
     { 0x26285E23u, n_g_drawstring }, /* javax/microedition/lcdui/Graphics.drawString(Ljava/lang/String;III)V */
     { 0x27067FB2u, n_img_create_img }, /* javax/microedition/lcdui/Image.createImage(Ljavax/microedition/lcdui/Image;)Ljavax/microedition/lcdui/Image; */
     { 0x2730F928u, n_ret0 }, /* javax/microedition/lcdui/Item.getLayout()I */
+    { 0x27433415u, n_m3g_trb_postrot }, /* javax/microedition/m3g/Transformable.postRotate(FFFF)V */
     { 0x27464A6Fu, n_int_tostr_i }, /* java/lang/Integer.toString(I)Ljava/lang/String; */
+    { 0x274AED51u, n_m3g_tr_transform_f }, /* javax/microedition/m3g/Transform.transform([F)V */
+    { 0x27621AADu, n_m3g_trb_settrans }, /* javax/microedition/m3g/Transformable.setTranslation(FFF)V */
     { 0x2826DAC1u, n_cmd_label }, /* javax/microedition/lcdui/Command.getLabel()Ljava/lang/String; */
     { 0x28397831u, n_ident_hash }, /* java/lang/System.identityHashCode(Ljava/lang/Object;)I */
     { 0x2884C4A7u, n_display_setalert }, /* javax/microedition/lcdui/Display.setCurrent(Ljavax/microedition/lcdui/Alert;Ljavax/microedition/lcdui/Displayable;)V */
+    { 0x288ED43Cu, n_m3g_g3d_vpy }, /* javax/microedition/m3g/Graphics3D.getViewportY()I */
     { 0x28F0BD96u, n_nsnd_conc }, /* com/nokia/mid/sound/Sound.getConcurrentSoundCount(I)I */
     { 0x29D0C8C3u, n_gc_paint }, /* javax/microedition/lcdui/game/GameCanvas.paint(Ljavax/microedition/lcdui/Graphics;)V */
     { 0x2A721C58u, n_rs_getname }, /* javax/microedition/rms/RecordStore.getName()Ljava/lang/String; */
@@ -649,24 +862,39 @@ const JNativeEnt jr_natives[] = {
     { 0x2AA73183u, n_tz_offset }, /* java/util/TimeZone.getOffset(IIIIII)I */
     { 0x2B12DE30u, n_pl_start }, /* javax/microedition/media/Player.start()V */
     { 0x2B9153AEu, n_txt_get }, /* javax/microedition/lcdui/TextField.getString()Ljava/lang/String; */
+    { 0x2C4A7562u, n_m3g_cam_parallel }, /* javax/microedition/m3g/Camera.setParallel(FFFF)V */
     { 0x2C837197u, n_si_get }, /* javax/microedition/lcdui/ImageItem.getImage()Ljavax/microedition/lcdui/Image; */
     { 0x2CE99470u, n_sp_setseq }, /* javax/microedition/lcdui/game/Sprite.setFrameSequence([I)V */
     { 0x2D3882D9u, n_str_getbytes }, /* java/lang/String.getBytes()[B */
+    { 0x2D5D7AE6u, n_m3g_g3d_render_vb }, /* javax/microedition/m3g/Graphics3D.render(Ljavax/microedition/m3g/VertexBuffer;Ljavax/microedition/m3g/IndexBuffer;Ljavax/microedition/m3g/Appearance;Ljavax/microedition/m3g/Transform;)V */
     { 0x2D97F698u, n_g_filltri }, /* javax/microedition/lcdui/Graphics.fillTriangle(IIIIII)V */
+    { 0x2D9CD936u, n_m3g_kf_setrep }, /* javax/microedition/m3g/KeyframeSequence.setRepeatMode(I)V */
     { 0x2DC72A88u, n_dsp_addcmd }, /* javax/microedition/lcdui/Displayable.addCommand(Ljavax/microedition/lcdui/Command;)V */
     { 0x2E3A6281u, n_ht_clear }, /* java/util/Hashtable.clear()V */
+    { 0x2E5D80AAu, n_m3g_trb_trans }, /* javax/microedition/m3g/Transformable.translate(FFF)V */
     { 0x2E5F830Au, n_nop }, /* java/util/Vector.<init>(I)V */
+    { 0x2ED88B19u, n_m3g_app_getcm }, /* javax/microedition/m3g/Appearance.getCompositingMode()Ljavax/microedition/m3g/CompositingMode; */
     { 0x2EFE6E8Cu, n_ch_issel }, /* javax/microedition/lcdui/ChoiceGroup.isSelected(I)Z */
     { 0x2F5D3F1Du, n_g_translate }, /* javax/microedition/lcdui/Graphics.translate(II)V */
     { 0x2FBC625Eu, n_ch_setsel }, /* javax/microedition/lcdui/List.setSelectedIndex(IZ)V */
+    { 0x2FBC7A55u, n_m3g_g3d_vpw }, /* javax/microedition/m3g/Graphics3D.getViewportWidth()I */
+    { 0x30060D4Du, n_m3g_o3d_getuid }, /* javax/microedition/m3g/Object3D.getUserID()I */
     { 0x300DB821u, n_box_intval }, /* java/lang/Integer.intValue()I */
+    { 0x30D4AE96u, n_m3g_trb_gettrans }, /* javax/microedition/m3g/Transformable.getTranslation([F)V */
     { 0x30E81240u, n_ht_keys }, /* java/util/Hashtable.keys()Ljava/util/Enumeration; */
+    { 0x314AB30Eu, n_m3g_at_init }, /* javax/microedition/m3g/AnimationTrack.<init>(Ljavax/microedition/m3g/KeyframeSequence;I)V */
+    { 0x31AF9869u, n_timer_sched_l }, /* java/util/Timer.schedule(Ljava/util/TimerTask;J)V */
     { 0x322CB41Bu, n_txt_setcons }, /* javax/microedition/lcdui/TextBox.setConstraints(I)V */
+    { 0x338D004Du, n_m3g_tr_init_copy }, /* javax/microedition/m3g/Transform.<init>(Ljavax/microedition/m3g/Transform;)V */
     { 0x33ABBB63u, n_pl_prefetch }, /* javax/microedition/media/Player.prefetch()V */
+    { 0x33B36363u, n_m3g_node_parent }, /* javax/microedition/m3g/Node.getParent()Ljavax/microedition/m3g/Node; */
     { 0x341239A6u, n_nop }, /* javax/microedition/lcdui/TextField.setInitialInputMode(Ljava/lang/String;)V */
     { 0x3484B8C0u, n_sp_init1 }, /* javax/microedition/lcdui/game/Sprite.<init>(Ljavax/microedition/lcdui/Image;)V */
     { 0x34B6BEA7u, n_lm_size }, /* javax/microedition/lcdui/game/LayerManager.getSize()I */
+    { 0x34B8084Cu, n_m3g_at_getseq }, /* javax/microedition/m3g/AnimationTrack.getKeyframeSequence()Ljavax/microedition/m3g/KeyframeSequence; */
+    { 0x352D6A98u, n_m3g_g3d_clear }, /* javax/microedition/m3g/Graphics3D.clear(Ljavax/microedition/m3g/Background;)V */
     { 0x355D9EF5u, n_str_init_c }, /* java/lang/String.<init>([C)V */
+    { 0x357755DEu, n_m3g_kf_setval }, /* javax/microedition/m3g/KeyframeSequence.setValidRange(II)V */
     { 0x35E79AD7u, n_nop }, /* javax/microedition/midlet/MIDlet.resumeRequest()V */
     { 0x367CBEFFu, n_item_size }, /* javax/microedition/lcdui/Item.getPreferredWidth()I */
     { 0x36ADFDDFu, n_nsnd_getg }, /* com/nokia/mid/sound/Sound.getGain()I */
@@ -678,6 +906,8 @@ const JNativeEnt jr_natives[] = {
     { 0x3791C2B1u, n_tz_usedst }, /* java/util/TimeZone.useDaylightTime()Z */
     { 0x380D9B37u, n_dis_readfully }, /* java/io/DataInputStream.readFully([B)V */
     { 0x382406D7u, n_dos_utf }, /* java/io/DataOutputStream.writeUTF(Ljava/lang/String;)V */
+    { 0x3898476Eu, n_m3g_ib_cnt }, /* javax/microedition/m3g/IndexBuffer.getIndexCount()I */
+    { 0x38C8E408u, n_m3g_o3d_setuobj }, /* javax/microedition/m3g/Object3D.setUserObject(Ljava/lang/Object;)V */
     { 0x39914D85u, n_nsnd_state }, /* com/nokia/mid/sound/Sound.getState()I */
     { 0x39959412u, n_ret0 }, /* javax/microedition/lcdui/List.getFitPolicy()I */
     { 0x39F02A0Au, n_vec_elements }, /* java/util/Vector.elements()Ljava/util/Enumeration; */
@@ -687,6 +917,7 @@ const JNativeEnt jr_natives[] = {
     { 0x3ACA8EB8u, n_date_hash }, /* java/util/Date.hashCode()I */
     { 0x3B5DC2D9u, n_nop }, /* javax/microedition/lcdui/Item.notifyStateChanged()V */
     { 0x3B5E452Cu, n_item_size }, /* javax/microedition/lcdui/Item.getPreferredHeight()I */
+    { 0x3B978BF9u, n_m3g_app_setpm }, /* javax/microedition/m3g/Appearance.setPolygonMode(Ljavax/microedition/m3g/PolygonMode;)V */
     { 0x3BDB5AFBu, n_txt_max }, /* javax/microedition/lcdui/TextField.getMaxSize()I */
     { 0x3C83CF74u, n_ch_clear }, /* javax/microedition/lcdui/ChoiceGroup.deleteAll()V */
     { 0x3CF59B97u, n_rs_enum }, /* javax/microedition/rms/RecordStore.enumerateRecords(Ljavax/microedition/rms/RecordFilter;Ljavax/microedition/rms/RecordComparator;Z)Ljavax/microedition/rms/RecordEnumeration; */
@@ -694,13 +925,16 @@ const JNativeEnt jr_natives[] = {
     { 0x3D07C4D3u, n_cmd_long }, /* javax/microedition/lcdui/Command.getLongLabel()Ljava/lang/String; */
     { 0x3D2291FBu, n_str_init }, /* java/lang/String.<init>()V */
     { 0x3E243AB4u, n_sb_delchar }, /* java/lang/StringBuffer.deleteCharAt(I)Ljava/lang/StringBuffer; */
+    { 0x3E39CA41u, n_m3g_trb_settr }, /* javax/microedition/m3g/Transformable.setTransform(Ljavax/microedition/m3g/Transform;)V */
     { 0x3E43776Bu, n_g_drawimage }, /* javax/microedition/lcdui/Graphics.drawImage(Ljavax/microedition/lcdui/Image;III)V */
     { 0x3E4FE74Bu, n_class_getres }, /* java/lang/Class.getResourceAsStream(Ljava/lang/String;)Ljava/io/InputStream; */
     { 0x3ED98443u, n_img_create_bii }, /* javax/microedition/lcdui/Image.createImage([BII)Ljavax/microedition/lcdui/Image; */
     { 0x3EDF2F3Eu, n_sp_defref }, /* javax/microedition/lcdui/game/Sprite.defineReferencePixel(II)V */
     { 0x3F14D7CAu, n_dis_ubyte }, /* java/io/DataInputStream.readUnsignedByte()I */
+    { 0x3F167A32u, n_m3g_g3d_resetlights }, /* javax/microedition/m3g/Graphics3D.resetLights()V */
     { 0x3F7F3D50u, n_vol_set }, /* javax/microedition/media/control/VolumeControl.setLevel(I)I */
     { 0x3FE77845u, n_nop }, /* javax/microedition/media/control/VolumeControl.setMute(Z)V */
+    { 0x3FF29143u, n_m3g_pm_init }, /* javax/microedition/m3g/PolygonMode.<init>()V */
     { 0x4045D9CDu, n_alert_gettext }, /* javax/microedition/lcdui/Alert.getString()Ljava/lang/String; */
     { 0x405A8396u, n_chr_toupper }, /* java/lang/Character.toUpperCase(C)C */
     { 0x409A138Cu, n_form_delete }, /* javax/microedition/lcdui/Form.delete(I)V */
@@ -708,11 +942,14 @@ const JNativeEnt jr_natives[] = {
     { 0x4126C47Du, n_gauge_inter }, /* javax/microedition/lcdui/Gauge.isInteractive()Z */
     { 0x418E3F26u, n_thr_init_r }, /* java/lang/Thread.<init>(Ljava/lang/Runnable;)V */
     { 0x422A5705u, n_font_strwidth }, /* javax/microedition/lcdui/Font.stringWidth(Ljava/lang/String;)I */
+    { 0x423D9A76u, n_m3g_bg_setcol }, /* javax/microedition/m3g/Background.setColor(I)V */
     { 0x42477FC1u, n_str_valueof_z }, /* java/lang/String.valueOf(Z)Ljava/lang/String; */
     { 0x4286202Au, n_lm_remove }, /* javax/microedition/lcdui/game/LayerManager.remove(Ljavax/microedition/lcdui/game/Layer;)V */
     { 0x42A78596u, n_cal_gettime }, /* java/util/Calendar.getTime()Ljava/util/Date; */
     { 0x42C0EADEu, n_img_create_s }, /* javax/microedition/lcdui/Image.createImage(Ljava/lang/String;)Ljavax/microedition/lcdui/Image; */
     { 0x433AFD1Cu, n_tz_get }, /* java/util/TimeZone.getTimeZone(Ljava/lang/String;)Ljava/util/TimeZone; */
+    { 0x437DFD15u, n_m3g_tr_set_arr }, /* javax/microedition/m3g/Transform.set([F)V */
+    { 0x438AE7C8u, n_m3g_node_setpick }, /* javax/microedition/m3g/Node.setPickingEnable(Z)V */
     { 0x44917325u, n_box_longval }, /* java/lang/Integer.longValue()J */
     { 0x45AA5EB5u, n_box_init_i }, /* java/lang/Short.<init>(S)V */
     { 0x45DBB3CDu, n_obj_tostring }, /* java/lang/Object.toString()Ljava/lang/String; */
@@ -724,8 +961,10 @@ const JNativeEnt jr_natives[] = {
     { 0x4795B8AFu, n_nop }, /* javax/microedition/lcdui/Alert.setType(Ljavax/microedition/lcdui/AlertType;)V */
     { 0x47E28668u, n_math_min_d }, /* java/lang/Math.min(DD)D */
     { 0x47EC1CDBu, n_list_selcmd }, /* javax/microedition/lcdui/List.setSelectCommand(Ljavax/microedition/lcdui/Command;)V */
+    { 0x47EE3951u, n_m3g_world_getbg }, /* javax/microedition/m3g/World.getBackground()Ljavax/microedition/m3g/Background; */
     { 0x48AE97FDu, n_sys_exit }, /* java/lang/Runtime.exit(I)V */
     { 0x48E57922u, n_pl_stop }, /* javax/microedition/media/Player.stop()V */
+    { 0x4A25F3FBu, n_m3g_g3d_bind4 }, /* javax/microedition/m3g/Graphics3D.bindTarget(Ljava/lang/Object;ZI)V */
     { 0x4A64237Du, n_lay_move }, /* javax/microedition/lcdui/game/Layer.move(II)V */
     { 0x4AF03ADCu, n_ch_clear }, /* javax/microedition/lcdui/List.deleteAll()V */
     { 0x4BA6636Au, n_rs_delrec }, /* javax/microedition/rms/RecordStore.deleteRecord(I)V */
@@ -734,7 +973,10 @@ const JNativeEnt jr_natives[] = {
     { 0x4CD3474Fu, n_g_drawsubstring }, /* javax/microedition/lcdui/Graphics.drawSubstring(Ljava/lang/String;IIIII)V */
     { 0x4CE5C9DDu, n_nop }, /* java/lang/Object.<init>()V */
     { 0x4CEEFE3Eu, n_txt_cons }, /* javax/microedition/lcdui/TextField.getConstraints()I */
+    { 0x4CF15724u, n_m3g_img2d_init_wh }, /* javax/microedition/m3g/Image2D.<init>(III)V */
     { 0x4D1CAB83u, n_box_longval }, /* java/lang/Long.longValue()J */
+    { 0x4D45D206u, n_m3g_g3d_vph }, /* javax/microedition/m3g/Graphics3D.getViewportHeight()I */
+    { 0x4DCF52D0u, n_m3g_app_settex }, /* javax/microedition/m3g/Appearance.setTexture(ILjavax/microedition/m3g/Texture2D;)V */
     { 0x4DD854D0u, n_ht_get }, /* java/util/Hashtable.get(Ljava/lang/Object;)Ljava/lang/Object; */
     { 0x4EE72865u, n_alert_init4 }, /* javax/microedition/lcdui/Alert.<init>(Ljava/lang/String;Ljava/lang/String;Ljavax/microedition/lcdui/Image;Ljavax/microedition/lcdui/AlertType;)V */
     { 0x4EF8FDABu, n_nop }, /* com/nokia/mid/ui/DeviceControl.setLights(II)V */
@@ -743,16 +985,22 @@ const JNativeEnt jr_natives[] = {
     { 0x500699EFu, n_font_get }, /* javax/microedition/lcdui/Font.getFont(III)Ljavax/microedition/lcdui/Font; */
     { 0x50B5DE42u, n_pl_getcontrol }, /* javax/microedition/media/Player.getControl(Ljava/lang/String;)Ljavax/microedition/media/Control; */
     { 0x51868CD8u, n_tz_id }, /* java/util/TimeZone.getID()Ljava/lang/String; */
+    { 0x51DE138Eu, n_m3g_g3d_props }, /* javax/microedition/m3g/Graphics3D.getProperties()Ljava/util/Hashtable; */
     { 0x51E10FE8u, n_pl_close }, /* javax/microedition/media/Player.close()V */
     { 0x520A0555u, n_obj_notifyall }, /* java/lang/Object.notifyAll()V */
     { 0x522B1502u, n_cal_getinst }, /* java/util/Calendar.getInstance()Ljava/util/Calendar; */
+    { 0x52FD252Bu, n_timer_sched_ll }, /* java/util/Timer.schedule(Ljava/util/TimerTask;JJ)V */
     { 0x537D9E6Bu, n_thr_alive }, /* java/lang/Thread.isAlive()Z */
     { 0x541C95D9u, n_vec_indexof }, /* java/util/Vector.indexOf(Ljava/lang/Object;)I */
+    { 0x542EB5F9u, n_m3g_grp_init }, /* javax/microedition/m3g/Group.<init>()V */
     { 0x56078A2Eu, n_ch_size }, /* javax/microedition/lcdui/ChoiceGroup.size()I */
     { 0x56C2633Eu, n_str_charat }, /* java/lang/String.charAt(I)C */
     { 0x56DA5C03u, n_txt_chars }, /* javax/microedition/lcdui/TextField.getChars([C)I */
+    { 0x572ACB6Du, n_m3g_o3d_animate }, /* javax/microedition/m3g/Object3D.animate(I)I */
     { 0x57522A8Du, n_gc_keystates }, /* javax/microedition/lcdui/game/GameCanvas.getKeyStates()I */
+    { 0x575B1468u, n_m3g_light_setcol }, /* javax/microedition/m3g/Light.setColor(I)V */
     { 0x5771B815u, n_lay_getw }, /* javax/microedition/lcdui/game/Layer.getWidth()I */
+    { 0x57EFF6D8u, n_m3g_light_getmode }, /* javax/microedition/m3g/Light.getMode()I */
     { 0x581E10B6u, n_ii_alt }, /* javax/microedition/lcdui/ImageItem.getAltText()Ljava/lang/String; */
     { 0x5831EB13u, n_txt_set }, /* javax/microedition/lcdui/TextBox.setString(Ljava/lang/String;)V */
     { 0x586241CBu, n_g_setclip }, /* javax/microedition/lcdui/Graphics.setClip(IIII)V */
@@ -762,10 +1010,13 @@ const JNativeEnt jr_natives[] = {
     { 0x59647D4Eu, n_img_width }, /* javax/microedition/lcdui/Image.getWidth()I */
     { 0x5988882Fu, n_g_drawregion }, /* javax/microedition/lcdui/Graphics.drawRegion(Ljavax/microedition/lcdui/Image;IIIIIIII)V */
     { 0x5A51BCD7u, n_chr_isdigit }, /* java/lang/Character.isDigit(C)Z */
+    { 0x5B1CE2E2u, n_m3g_app_setlay }, /* javax/microedition/m3g/Appearance.setLayer(I)V */
+    { 0x5B37B99Bu, n_m3g_node_isren }, /* javax/microedition/m3g/Node.isRenderingEnabled()Z */
     { 0x5B5E7A94u, n_g_fillround }, /* javax/microedition/lcdui/Graphics.fillRoundRect(IIIIII)V */
     { 0x5BA1558Du, n_rnd_nextint_n }, /* java/util/Random.nextInt(I)I */
     { 0x5BB96915u, n_sb_init }, /* java/lang/StringBuffer.<init>()V */
     { 0x5BF2D61Eu, n_gc_flush }, /* javax/microedition/lcdui/game/GameCanvas.flushGraphics()V */
+    { 0x5BFB7B18u, n_m3g_vb_init }, /* javax/microedition/m3g/VertexBuffer.<init>()V */
     { 0x5C1A5A19u, n_display_get }, /* javax/microedition/lcdui/Display.getDisplay(Ljavax/microedition/midlet/MIDlet;)Ljavax/microedition/lcdui/Display; */
     { 0x5C3034BFu, n_item_size }, /* javax/microedition/lcdui/Item.getMinimumHeight()I */
     { 0x5C306639u, n_ch_setflags }, /* javax/microedition/lcdui/ChoiceGroup.setSelectedFlags([Z)V */
@@ -774,11 +1025,13 @@ const JNativeEnt jr_natives[] = {
     { 0x5D0168A9u, n_display_serially }, /* javax/microedition/lcdui/Display.callSerially(Ljava/lang/Runnable;)V */
     { 0x5D9733E9u, n_nop }, /* javax/microedition/media/Manager.playTone(III)V */
     { 0x5DB347CCu, n_str_lidx_c }, /* java/lang/String.lastIndexOf(I)I */
+    { 0x5EFCA335u, n_m3g_world_setcam }, /* javax/microedition/m3g/World.setActiveCamera(Ljavax/microedition/m3g/Camera;)V */
     { 0x5F61B46Au, n_ht_size }, /* java/util/Hashtable.size()I */
     { 0x5F848530u, n_nop }, /* java/io/InputStream.<init>()V */
     { 0x5F8D7BF9u, n_dis_init }, /* java/io/DataInputStream.<init>(Ljava/io/InputStream;)V */
     { 0x601E4EE3u, n_chr_tolower }, /* java/lang/Character.toLowerCase(C)C */
     { 0x603C3962u, n_rs_delete }, /* javax/microedition/rms/RecordStore.deleteRecordStore(Ljava/lang/String;)V */
+    { 0x612255E6u, n_m3g_tex_setimg }, /* javax/microedition/m3g/Texture2D.setImage(Ljavax/microedition/m3g/Image2D;)V */
     { 0x6123A529u, n_txt_init }, /* javax/microedition/lcdui/TextField.<init>(Ljava/lang/String;Ljava/lang/String;II)V */
     { 0x612974B3u, n_canvas_repaint }, /* javax/microedition/lcdui/Canvas.repaint(IIII)V */
     { 0x61692307u, n_ret1 }, /* javax/microedition/midlet/MIDlet.checkPermission(Ljava/lang/String;)I */
@@ -792,33 +1045,47 @@ const JNativeEnt jr_natives[] = {
     { 0x635EFB15u, n_str_init_sb }, /* java/lang/String.<init>(Ljava/lang/StringBuffer;)V */
     { 0x63D47290u, n_nop }, /* javax/microedition/lcdui/Displayable.<init>()V */
     { 0x63D6C0DFu, n_os_write_b }, /* java/io/OutputStream.write([B)V */
+    { 0x643DC160u, n_m3g_bg_init }, /* javax/microedition/m3g/Background.<init>()V */
     { 0x649B237Au, n_nop }, /* java/io/ByteArrayOutputStream.<init>()V */
+    { 0x64D1FEC4u, n_m3g_mat_setvct }, /* javax/microedition/m3g/Material.setVertexColorTrackingEnable(Z)V */
+    { 0x657D77F9u, n_m3g_tr_postrot }, /* javax/microedition/m3g/Transform.postRotate(FFFF)V */
     { 0x666C6BC6u, n_lm_view }, /* javax/microedition/lcdui/game/LayerManager.setViewWindow(IIII)V */
     { 0x66F736F6u, n_ch_setsel }, /* javax/microedition/lcdui/ChoiceGroup.setSelectedIndex(IZ)V */
     { 0x6736C657u, n_si_init }, /* javax/microedition/lcdui/StringItem.<init>(Ljava/lang/String;Ljava/lang/String;I)V */
     { 0x675DBDA3u, n_dis_short }, /* java/io/DataInputStream.readShort()S */
     { 0x679C5569u, n_g_getcolor }, /* javax/microedition/lcdui/Graphics.getColor()I */
+    { 0x67B5FB91u, n_m3g_grp_get }, /* javax/microedition/m3g/Group.getChild(I)Ljavax/microedition/m3g/Node; */
     { 0x67CD0A2Fu, n_si_set }, /* javax/microedition/lcdui/ImageItem.setImage(Ljavax/microedition/lcdui/Image;)V */
     { 0x68C77019u, n_tl_fill }, /* javax/microedition/lcdui/game/TiledLayer.fillCells(IIIII)V */
     { 0x68DCF4BEu, n_sb_setlength }, /* java/lang/StringBuffer.setLength(I)V */
+    { 0x69385378u, n_m3g_mat_getcol }, /* javax/microedition/m3g/Material.getColor(I)I */
     { 0x69842215u, n_img_ismutable }, /* javax/microedition/lcdui/Image.isMutable()Z */
     { 0x6992477Bu, n_nop }, /* javax/microedition/midlet/MIDlet.<init>()V */
     { 0x6A0155DFu, n_str_concat }, /* java/lang/String.concat(Ljava/lang/String;)Ljava/lang/String; */
     { 0x6A073042u, n_dg_drawimage }, /* com/nokia/mid/ui/DirectGraphics.drawImage(Ljavax/microedition/lcdui/Image;IIII)V */
+    { 0x6A26AD9Cu, n_m3g_o3d_gettrack }, /* javax/microedition/m3g/Object3D.getAnimationTrack(I)Ljavax/microedition/m3g/AnimationTrack; */
     { 0x6A6E6729u, n_si_set }, /* javax/microedition/lcdui/StringItem.setText(Ljava/lang/String;)V */
+    { 0x6A89DC66u, n_m3g_sk_getskel }, /* javax/microedition/m3g/SkinnedMesh.getSkeleton()Ljavax/microedition/m3g/Group; */
     { 0x6AA4E0ADu, n_list_init }, /* javax/microedition/lcdui/List.<init>(Ljava/lang/String;I)V */
+    { 0x6AAE0E40u, n_m3g_bg_getcol }, /* javax/microedition/m3g/Background.getColor()I */
     { 0x6B6945FEu, n_form_insert }, /* javax/microedition/lcdui/Form.insert(ILjavax/microedition/lcdui/Item;)V */
     { 0x6BB082ADu, n_flt_isnan }, /* java/lang/Float.isNaN(F)Z */
+    { 0x6C2FDBCEu, n_m3g_trb_prerot }, /* javax/microedition/m3g/Transformable.preRotate(FFFF)V */
     { 0x6C92676Fu, n_g_clipy }, /* javax/microedition/lcdui/Graphics.getClipY()I */
     { 0x6CEE3C2Cu, n_ret1 }, /* javax/microedition/lcdui/Canvas.hasRepeatEvents()Z */
     { 0x6D328FEAu, n_txt_chars }, /* javax/microedition/lcdui/TextBox.getChars([C)I */
     { 0x6D84A0C1u, n_g_setcolor }, /* javax/microedition/lcdui/Graphics.setColor(I)V */
     { 0x6E9AA901u, n_lm_init }, /* javax/microedition/lcdui/game/LayerManager.<init>()V */
+    { 0x6ED94AE9u, n_m3g_trb_getscale }, /* javax/microedition/m3g/Transformable.getScale([F)V */
+    { 0x6F2DDC38u, n_m3g_tex_getimg }, /* javax/microedition/m3g/Texture2D.getImage()Ljavax/microedition/m3g/Image2D; */
     { 0x6F6FEBC2u, n_dg_pixels_i }, /* com/nokia/mid/ui/DirectGraphics.drawPixels([IZIIIIIIII)V */
     { 0x6F7EBAABu, n_vec_removeel }, /* java/util/Vector.removeElement(Ljava/lang/Object;)Z */
+    { 0x6FB07F8Au, n_m3g_pm_setshade }, /* javax/microedition/m3g/PolygonMode.setShading(I)V */
     { 0x6FB15478u, n_g_drawrgb }, /* javax/microedition/lcdui/Graphics.drawRGB([IIIIIIIZ)V */
+    { 0x6FDA66AEu, n_m3g_mesh_subcnt }, /* javax/microedition/m3g/Mesh.getSubmeshCount()I */
     { 0x6FF68308u, n_g_fillrect }, /* javax/microedition/lcdui/Graphics.fillRect(IIII)V */
     { 0x70D6ED99u, n_gauge_max }, /* javax/microedition/lcdui/Gauge.getMaxValue()I */
+    { 0x70EEBC6Au, n_m3g_light_setatt }, /* javax/microedition/m3g/Light.setAttenuation(FFF)V */
     { 0x71D77FBAu, n_gc_getgraphics }, /* javax/microedition/lcdui/game/GameCanvas.getGraphics()Ljavax/microedition/lcdui/Graphics; */
     { 0x71E68F70u, n_box_shortval }, /* java/lang/Short.shortValue()S */
     { 0x71ED7954u, n_dg_format }, /* com/nokia/mid/ui/DirectGraphics.getNativePixelFormat()I */
@@ -830,9 +1097,11 @@ const JNativeEnt jr_natives[] = {
     { 0x72CC081Bu, n_ret0l }, /* javax/microedition/media/Player.setMediaTime(J)J */
     { 0x72D293F5u, n_math_cos }, /* java/lang/Math.cos(D)D */
     { 0x72EC4762u, n_ch_delete }, /* javax/microedition/lcdui/ChoiceGroup.delete(I)V */
+    { 0x73FE68DAu, n_m3g_trb_scale }, /* javax/microedition/m3g/Transformable.scale(FFF)V */
     { 0x740CB600u, n_nop }, /* java/io/PrintStream.println()V */
     { 0x740E291Eu, n_pl_realize }, /* javax/microedition/media/Player.realize()V */
     { 0x744E68F5u, n_nsnd_init }, /* com/nokia/mid/sound/Sound.init([BI)V */
+    { 0x74FD9795u, n_m3g_cm_setdtest }, /* javax/microedition/m3g/CompositingMode.setDepthTestEnable(Z)V */
     { 0x751CB45Fu, n_alert_setimg }, /* javax/microedition/lcdui/Alert.setImage(Ljavax/microedition/lcdui/Image;)V */
     { 0x75552229u, n_sp_settr }, /* javax/microedition/lcdui/game/Sprite.setTransform(I)V */
     { 0x755C42ADu, n_date_init_j }, /* java/util/Date.setTime(J)V */
@@ -846,12 +1115,19 @@ const JNativeEnt jr_natives[] = {
     { 0x76FA538Bu, n_form_append }, /* javax/microedition/lcdui/Form.append(Ljavax/microedition/lcdui/Item;)I */
     { 0x771B42B3u, n_os_write }, /* java/io/OutputStream.write(I)V */
     { 0x77E2EB61u, n_cmd_init2 }, /* javax/microedition/lcdui/Command.<init>(Ljava/lang/String;Ljava/lang/String;II)V */
+    { 0x77E5F05Du, n_m3g_app_getpm }, /* javax/microedition/m3g/Appearance.getPolygonMode()Ljavax/microedition/m3g/PolygonMode; */
+    { 0x785A06FFu, n_m3g_light_setint }, /* javax/microedition/m3g/Light.setIntensity(F)V */
     { 0x793B7AE7u, n_int_valueof }, /* java/lang/Integer.valueOf(Ljava/lang/String;)Ljava/lang/Integer; */
     { 0x79FB6C35u, n_txt_size }, /* javax/microedition/lcdui/TextField.size()I */
     { 0x7AB13D88u, n_nop }, /* javax/microedition/lcdui/ChoiceGroup.setFitPolicy(I)V */
+    { 0x7B69A628u, n_m3g_tr_postrotq }, /* javax/microedition/m3g/Transform.postRotateQuat(FFFF)V */
+    { 0x7B93ED0Au, n_m3g_light_getcol }, /* javax/microedition/m3g/Light.getColor()I */
     { 0x7C1FF153u, n_box_intval }, /* java/lang/Boolean.booleanValue()Z */
+    { 0x7C259490u, n_m3g_tsa_init_imp }, /* javax/microedition/m3g/TriangleStripArray.<init>(I[I)V */
+    { 0x7C4C0635u, n_m3g_va_set_s }, /* javax/microedition/m3g/VertexArray.set(II[S)V */
     { 0x7CAEC882u, n_cal_settime }, /* java/util/Calendar.setTime(Ljava/util/Date;)V */
     { 0x7D3BE79Au, n_ch_delete }, /* javax/microedition/lcdui/List.delete(I)V */
+    { 0x7DCC2D50u, n_m3g_trb_setorient }, /* javax/microedition/m3g/Transformable.setOrientation(FFFF)V */
     { 0x7E0AC549u, n_g_cliprect }, /* javax/microedition/lcdui/Graphics.clipRect(IIII)V */
     { 0x7E3CF479u, n_rt_total }, /* java/lang/Runtime.totalMemory()J */
     { 0x7E64B10Fu, n_bits_same }, /* java/lang/Float.floatToIntBits(F)I */
@@ -864,33 +1140,50 @@ const JNativeEnt jr_natives[] = {
     { 0x80B0E7D6u, n_img_getgraphics }, /* javax/microedition/lcdui/Image.getGraphics()Ljavax/microedition/lcdui/Graphics; */
     { 0x82BC230Cu, n_txt_init }, /* javax/microedition/lcdui/TextBox.<init>(Ljava/lang/String;Ljava/lang/String;II)V */
     { 0x82EF7701u, n_pl_listener }, /* javax/microedition/media/Player.addPlayerListener(Ljavax/microedition/media/PlayerListener;)V */
+    { 0x8303E796u, n_m3g_mat_setcol }, /* javax/microedition/m3g/Material.setColor(II)V */
+    { 0x83224580u, n_m3g_tr_posttrans }, /* javax/microedition/m3g/Transform.postTranslate(FFF)V */
+    { 0x83CD3B4Eu, n_m3g_g3d_setvp }, /* javax/microedition/m3g/Graphics3D.setViewport(IIII)V */
     { 0x8426AC97u, n_lm_get }, /* javax/microedition/lcdui/game/LayerManager.getLayerAt(I)Ljavax/microedition/lcdui/game/Layer; */
     { 0x8429C8DDu, n_img_create_bii }, /* com/nokia/mid/ui/DirectUtils.createImage([BII)Ljavax/microedition/lcdui/Image; */
     { 0x845E3277u, n_ht_put }, /* java/util/Hashtable.put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object; */
+    { 0x84D0DAFFu, n_m3g_mesh_getapp }, /* javax/microedition/m3g/Mesh.getAppearance(I)Ljavax/microedition/m3g/Appearance; */
     { 0x84F85D4Fu, n_form_appendi }, /* javax/microedition/lcdui/Form.append(Ljavax/microedition/lcdui/Image;)I */
     { 0x854679F2u, n_date_init }, /* java/util/Date.<init>()V */
+    { 0x8555378Du, n_m3g_pm_set2side }, /* javax/microedition/m3g/PolygonMode.setTwoSidedLightingEnable(Z)V */
     { 0x859CC22Bu, n_rnd_init_j }, /* java/util/Random.<init>(J)V */
     { 0x859F6566u, n_long_tostr }, /* java/lang/Long.toString(J)Ljava/lang/String; */
     { 0x85C32B0Fu, n_str_init_cii }, /* java/lang/String.<init>([CII)V */
+    { 0x85C85880u, n_m3g_at_getctrl }, /* javax/microedition/m3g/AnimationTrack.getController()Ljavax/microedition/m3g/AnimationController; */
+    { 0x85D9A583u, n_m3g_vb_setpos }, /* javax/microedition/m3g/VertexBuffer.setPositions(Ljavax/microedition/m3g/VertexArray;F[F)V */
     { 0x85DD4ACAu, n_txt_insert }, /* javax/microedition/lcdui/TextBox.insert(Ljava/lang/String;I)V */
     { 0x85F5DF04u, n_txt_size }, /* javax/microedition/lcdui/TextBox.size()I */
     { 0x860AC19Bu, n_g_setstroke }, /* javax/microedition/lcdui/Graphics.setStrokeStyle(I)V */
     { 0x87286296u, n_display_setitem }, /* javax/microedition/lcdui/Display.setCurrentItem(Ljavax/microedition/lcdui/Item;)V */
+    { 0x876875EBu, n_m3g_node_setalpha }, /* javax/microedition/m3g/Node.setAlphaFactor(F)V */
     { 0x876ECE28u, n_sp_nextfrm }, /* javax/microedition/lcdui/game/Sprite.nextFrame()V */
     { 0x87A7AB5Du, n_dg_setargb }, /* com/nokia/mid/ui/DirectGraphics.setARGBColor(I)V */
     { 0x8809BB3Cu, n_sb_charat }, /* java/lang/StringBuffer.charAt(I)C */
     { 0x88BD208Eu, n_pl_dealloc }, /* javax/microedition/media/Player.deallocate()V */
+    { 0x88D2BED4u, n_m3g_cm_setathr }, /* javax/microedition/m3g/CompositingMode.setAlphaThreshold(F)V */
+    { 0x8912B158u, n_nop }, /* java/util/TimerTask.<init>()V */
     { 0x89234D63u, n_str_init_s }, /* java/lang/String.<init>(Ljava/lang/String;)V */
     { 0x892777A8u, n_item_listener }, /* javax/microedition/lcdui/Item.setItemCommandListener(Ljavax/microedition/lcdui/ItemCommandListener;)V */
     { 0x898DB1A3u, n_tick_get }, /* javax/microedition/lcdui/Ticker.getString()Ljava/lang/String; */
+    { 0x8A65D6DEu, n_m3g_mesh_init_arr }, /* javax/microedition/m3g/Mesh.<init>(Ljavax/microedition/m3g/VertexBuffer;[Ljavax/microedition/m3g/IndexBuffer;[Ljavax/microedition/m3g/Appearance;)V */
     { 0x8A943EE7u, n_dsp_ticker }, /* javax/microedition/lcdui/Displayable.setTicker(Ljavax/microedition/lcdui/Ticker;)V */
     { 0x8B50F2BFu, n_sp_rawcnt }, /* javax/microedition/lcdui/game/Sprite.getRawFrameCount()I */
+    { 0x8BD7A849u, n_m3g_tr_get }, /* javax/microedition/m3g/Transform.get([F)V */
     { 0x8BFDFAAEu, n_sp_init3 }, /* javax/microedition/lcdui/game/Sprite.<init>(Ljavax/microedition/lcdui/Image;II)V */
     { 0x8C33CE86u, n_ch_size }, /* javax/microedition/lcdui/List.size()I */
     { 0x8C55FA06u, n_cal_get }, /* java/util/Calendar.get(I)I */
+    { 0x8D0E8ED0u, n_timer_sched_dl }, /* java/util/Timer.schedule(Ljava/util/TimerTask;Ljava/util/Date;J)V */
     { 0x8D6005B2u, n_re_num }, /* javax/microedition/rms/RecordEnumeration.numRecords()I */
+    { 0x8D98B7C1u, n_m3g_vb_settex }, /* javax/microedition/m3g/VertexBuffer.setTexCoords(ILjavax/microedition/m3g/VertexArray;F[F)V */
+    { 0x8DC09C88u, n_m3g_ac_setspd }, /* javax/microedition/m3g/AnimationController.setSpeed(FI)V */
     { 0x8E3D2C30u, n_display_vibrate }, /* javax/microedition/lcdui/Display.vibrate(I)Z */
     { 0x8E7FA8B8u, n_baos_size }, /* java/io/ByteArrayOutputStream.size()I */
+    { 0x8ED7FDE9u, n_m3g_o3d_trackcnt }, /* javax/microedition/m3g/Object3D.getAnimationTrackCount()I */
+    { 0x8F821931u, n_m3g_app_getmat }, /* javax/microedition/m3g/Appearance.getMaterial()Ljavax/microedition/m3g/Material; */
     { 0x90C48264u, n_re_next }, /* javax/microedition/rms/RecordEnumeration.nextRecord()[B */
     { 0x90E73F98u, n_txt_delete }, /* javax/microedition/lcdui/TextField.delete(II)V */
     { 0x90EB57CBu, n_int_parse }, /* java/lang/Integer.parseInt(Ljava/lang/String;)I */
@@ -902,13 +1195,18 @@ const JNativeEnt jr_natives[] = {
     { 0x93123215u, n_sb_app_o }, /* java/lang/StringBuffer.append(Ljava/lang/Object;)Ljava/lang/StringBuffer; */
     { 0x933A8FA4u, n_cal_set }, /* java/util/Calendar.set(II)V */
     { 0x937FE5AAu, n_sb_init }, /* java/lang/StringBuffer.<init>(I)V */
+    { 0x9393AA4Eu, n_m3g_cam_getproj_tr }, /* javax/microedition/m3g/Camera.getProjection(Ljavax/microedition/m3g/Transform;)I */
     { 0x9494CFABu, n_font_face }, /* javax/microedition/lcdui/Font.getFace()I */
     { 0x94EF4826u, n_txt_size }, /* javax/microedition/lcdui/TextField.getCaretPosition()I */
     { 0x952746E4u, n_str_init_bii }, /* java/lang/String.<init>([BII)V */
     { 0x95366DE5u, n_item_setlabel }, /* javax/microedition/lcdui/Item.setLabel(Ljava/lang/String;)V */
+    { 0x9547B73Cu, n_m3g_g3d_addlight }, /* javax/microedition/m3g/Graphics3D.addLight(Ljavax/microedition/m3g/Light;Ljavax/microedition/m3g/Transform;)I */
     { 0x9580AC75u, n_gauge_init }, /* javax/microedition/lcdui/Gauge.<init>(Ljava/lang/String;ZII)V */
+    { 0x95DAF39Du, n_m3g_mat_init }, /* javax/microedition/m3g/Material.<init>()V */
+    { 0x960DA9ADu, n_m3g_bg_setcc }, /* javax/microedition/m3g/Background.setColorClearEnable(Z)V */
     { 0x9628978Cu, n_tl_cols }, /* javax/microedition/lcdui/game/TiledLayer.getColumns()I */
     { 0x9667E20Fu, n_is_reset }, /* java/io/InputStream.reset()V */
+    { 0x966FD298u, n_timer_sched_d }, /* java/util/Timer.schedule(Ljava/util/TimerTask;Ljava/util/Date;)V */
     { 0x967BCC7Bu, n_font_size }, /* javax/microedition/lcdui/Font.getSize()I */
     { 0x96A66DFAu, n_sb_app_i }, /* java/lang/StringBuffer.append(I)Ljava/lang/StringBuffer; */
     { 0x97AE08D3u, n_dos_short }, /* java/io/DataOutputStream.writeChar(I)V */
@@ -920,12 +1218,16 @@ const JNativeEnt jr_natives[] = {
     { 0x98F3A434u, n_tl_init }, /* javax/microedition/lcdui/game/TiledLayer.<init>(IILjavax/microedition/lcdui/Image;II)V */
     { 0x9902E403u, n_gauge_get }, /* javax/microedition/lcdui/Gauge.getValue()I */
     { 0x9A1A3548u, n_g_getfont }, /* javax/microedition/lcdui/Graphics.getFont()Ljavax/microedition/lcdui/Font; */
+    { 0x9A1D109Cu, n_m3g_at_setctrl }, /* javax/microedition/m3g/AnimationTrack.setController(Ljavax/microedition/m3g/AnimationController;)V */
     { 0x9A5CAD3Du, n_g_blue }, /* javax/microedition/lcdui/Graphics.getBlueComponent()I */
     { 0x9AA7AB5Bu, n_gauge_set }, /* javax/microedition/lcdui/Gauge.setValue(I)V */
     { 0x9AB3429Du, n_font_substrwidth }, /* javax/microedition/lcdui/Font.substringWidth(Ljava/lang/String;II)I */
+    { 0x9BDD610Fu, n_m3g_vb_setdefc }, /* javax/microedition/m3g/VertexBuffer.setDefaultColor(I)V */
     { 0x9C50D52Eu, n_math_abs_f }, /* java/lang/Math.abs(F)F */
+    { 0x9C7A40EDu, n_m3g_ac_setact }, /* javax/microedition/m3g/AnimationController.setActiveInterval(II)V */
     { 0x9CBC548Eu, n_nop }, /* javax/microedition/lcdui/Item.setLayout(I)V */
     { 0x9CD04CC2u, n_sb_insert_c }, /* java/lang/StringBuffer.insert(IC)Ljava/lang/StringBuffer; */
+    { 0x9E57C864u, n_m3g_va_init }, /* javax/microedition/m3g/VertexArray.<init>(III)V */
     { 0x9EEE7100u, n_item_delcmd }, /* javax/microedition/lcdui/Item.removeCommand(Ljavax/microedition/lcdui/Command;)V */
     { 0x9F1E4C4Cu, n_box_init_i }, /* java/lang/Boolean.<init>(Z)V */
     { 0x9F9589DDu, n_str_getchars }, /* java/lang/String.getChars(II[CI)V */
@@ -943,11 +1245,18 @@ const JNativeEnt jr_natives[] = {
     { 0xA29E67D7u, n_nop }, /* javax/microedition/lcdui/StringItem.setFont(Ljavax/microedition/lcdui/Font;)V */
     { 0xA2ACC063u, n_txt_get }, /* javax/microedition/lcdui/TextBox.getString()Ljava/lang/String; */
     { 0xA30247C2u, n_ret0 }, /* javax/microedition/lcdui/StringItem.getAppearanceMode()I */
+    { 0xA324BD5Au, n_m3g_kf_setkf }, /* javax/microedition/m3g/KeyframeSequence.setKeyframe(II[F)V */
+    { 0xA39F08F4u, n_m3g_trb_getcomp }, /* javax/microedition/m3g/Transformable.getCompositeTransform(Ljavax/microedition/m3g/Transform;)V */
     { 0xA4778BEDu, n_ch_append }, /* javax/microedition/lcdui/List.append(Ljava/lang/String;Ljavax/microedition/lcdui/Image;)I */
     { 0xA4A308C3u, n_item_addcmd }, /* javax/microedition/lcdui/Item.addCommand(Ljavax/microedition/lcdui/Command;)V */
     { 0xA4C80647u, n_thr_yield }, /* java/lang/Thread.yield()V */
+    { 0xA4E86CD1u, n_m3g_tex_init }, /* javax/microedition/m3g/Texture2D.<init>(Ljavax/microedition/m3g/Image2D;)V */
+    { 0xA55F77A8u, n_m3g_img2d_init_obj }, /* javax/microedition/m3g/Image2D.<init>(ILjava/lang/Object;)V */
+    { 0xA5881AFAu, n_timer_sched_ll }, /* java/util/Timer.scheduleAtFixedRate(Ljava/util/TimerTask;JJ)V */
+    { 0xA63EEA48u, n_m3g_g3d_setcam }, /* javax/microedition/m3g/Graphics3D.setCamera(Ljavax/microedition/m3g/Camera;Ljavax/microedition/m3g/Transform;)V */
     { 0xA79DA48Au, n_gc_flush_r }, /* javax/microedition/lcdui/game/GameCanvas.flushGraphics(IIII)V */
     { 0xA824AB5Au, n_vec_insert }, /* java/util/Vector.insertElementAt(Ljava/lang/Object;I)V */
+    { 0xA82897F3u, n_m3g_light_setexp }, /* javax/microedition/m3g/Light.setSpotExponent(F)V */
     { 0xA85E34A9u, n_ht_isempty }, /* java/util/Hashtable.isEmpty()Z */
     { 0xA8A6C291u, n_bits_same2 }, /* java/lang/Double.doubleToLongBits(D)J */
     { 0xA8A7E7C1u, n_box_byteval }, /* java/lang/Integer.byteValue()B */
@@ -965,6 +1274,7 @@ const JNativeEnt jr_natives[] = {
     { 0xADC0E59Bu, n_g_drawround }, /* javax/microedition/lcdui/Graphics.drawRoundRect(IIIIII)V */
     { 0xAE008B3Cu, n_sp_setfrm }, /* javax/microedition/lcdui/game/Sprite.setFrame(I)V */
     { 0xAE0D3B08u, n_mgr_create }, /* javax/microedition/media/Manager.createPlayer(Ljava/lang/String;)Ljavax/microedition/media/Player; */
+    { 0xAE5BED87u, n_m3g_tsa_init_exp }, /* javax/microedition/m3g/TriangleStripArray.<init>([I[I)V */
     { 0xAE6637C8u, n_nop }, /* java/util/Hashtable.<init>()V */
     { 0xAE8ACFBEu, n_display_setcur }, /* javax/microedition/lcdui/Display.setCurrent(Ljavax/microedition/lcdui/Displayable;)V */
     { 0xAF44691Cu, n_rs_numrecs }, /* javax/microedition/rms/RecordStore.getNumRecords()I */
@@ -975,6 +1285,7 @@ const JNativeEnt jr_natives[] = {
     { 0xB1142CF3u, n_g_getstroke }, /* javax/microedition/lcdui/Graphics.getStrokeStyle()I */
     { 0xB199D340u, n_nsnd_init }, /* com/nokia/mid/sound/Sound.<init>(IJ)V */
     { 0xB1DC1CCFu, n_nop }, /* java/util/Vector.<init>(II)V */
+    { 0xB21F1C54u, n_m3g_img2d_w }, /* javax/microedition/m3g/Image2D.getWidth()I */
     { 0xB2AD8232u, n_str_init_bs }, /* java/lang/String.<init>([BLjava/lang/String;)V */
     { 0xB37251B2u, n_nop }, /* javax/microedition/lcdui/Canvas.keyPressed(I)V */
     { 0xB3F49B99u, n_ret1 }, /* java/io/InputStream.markSupported()Z */
@@ -985,12 +1296,15 @@ const JNativeEnt jr_natives[] = {
     { 0xB4DC9FF9u, n_sb_app_z }, /* java/lang/StringBuffer.append(Z)Ljava/lang/StringBuffer; */
     { 0xB4E11CCEu, n_math_abs_j }, /* java/lang/Math.abs(J)J */
     { 0xB4E2A45Fu, n_class_newinst }, /* java/lang/Class.newInstance()Ljava/lang/Object; */
+    { 0xB59983E6u, n_m3g_va_set_b }, /* javax/microedition/m3g/VertexArray.set(II[B)V */
     { 0xB5A47BFEu, n_g_clipw }, /* javax/microedition/lcdui/Graphics.getClipWidth()I */
     { 0xB612B79Fu, n_thr_sleep }, /* java/lang/Thread.sleep(J)V */
+    { 0xB6575FFBu, n_m3g_node_gettrto }, /* javax/microedition/m3g/Node.getTransformTo(Ljavax/microedition/m3g/Node;Ljavax/microedition/m3g/Transform;)Z */
     { 0xB6C5A0ECu, n_rs_getrec_buf }, /* javax/microedition/rms/RecordStore.getRecord(I[BI)I */
     { 0xB6EF6012u, n_si_init }, /* javax/microedition/lcdui/StringItem.<init>(Ljava/lang/String;Ljava/lang/String;)V */
     { 0xB6FDE911u, n_sb_init_s }, /* java/lang/StringBuffer.<init>(Ljava/lang/String;)V */
     { 0xB71B876Cu, n_dg_fillpoly }, /* com/nokia/mid/ui/DirectGraphics.fillPolygon([II[IIII)V */
+    { 0xB79D7002u, n_m3g_app_gettex }, /* javax/microedition/m3g/Appearance.getTexture(I)Ljavax/microedition/m3g/Texture2D; */
     { 0xB7B7C7BCu, n_display_alpha }, /* javax/microedition/lcdui/Display.numAlphaLevels()I */
     { 0xB7E5E029u, n_nop }, /* java/util/Hashtable.<init>(I)V */
     { 0xB883C318u, n_ch_str }, /* javax/microedition/lcdui/ChoiceGroup.getString(I)Ljava/lang/String; */
@@ -999,6 +1313,8 @@ const JNativeEnt jr_natives[] = {
     { 0xB9A358D6u, n_int_tostr_ii }, /* java/lang/Integer.toString(II)Ljava/lang/String; */
     { 0xB9A96B58u, n_vec_contains }, /* java/util/Vector.contains(Ljava/lang/Object;)Z */
     { 0xBAE1876Bu, n_g_setcolor3 }, /* javax/microedition/lcdui/Graphics.setColor(III)V */
+    { 0xBB401062u, n_m3g_kf_setdur }, /* javax/microedition/m3g/KeyframeSequence.setDuration(I)V */
+    { 0xBB657FD3u, n_m3g_mesh_getib }, /* javax/microedition/m3g/Mesh.getIndexBuffer(I)Ljavax/microedition/m3g/IndexBuffer; */
     { 0xBBFA295Fu, n_ch_set }, /* javax/microedition/lcdui/List.set(ILjava/lang/String;Ljavax/microedition/lcdui/Image;)V */
     { 0xBBFE787Eu, n_ps_println_s }, /* java/io/PrintStream.println(Ljava/lang/Object;)V */
     { 0xBC211ADEu, n_sb_setcharat }, /* java/lang/StringBuffer.setCharAt(IC)V */
@@ -1008,20 +1324,30 @@ const JNativeEnt jr_natives[] = {
     { 0xBF0362ADu, n_nop }, /* javax/microedition/lcdui/TextBox.setInitialInputMode(Ljava/lang/String;)V */
     { 0xBF519EDDu, n_vec_at }, /* java/util/Vector.elementAt(I)Ljava/lang/Object; */
     { 0xBF65B12Bu, n_math_torad }, /* java/lang/Math.toRadians(D)D */
+    { 0xC0284ADAu, n_ttask_time }, /* java/util/TimerTask.scheduledExecutionTime()J */
     { 0xC06E1FE4u, n_is_skipbytes }, /* java/io/DataInputStream.skipBytes(I)I */
     { 0xC0AD4A20u, n_ps_println_s }, /* java/io/PrintStream.println(Ljava/lang/String;)V */
+    { 0xC0D0CE75u, n_m3g_cam_persp }, /* javax/microedition/m3g/Camera.setPerspective(FFFF)V */
     { 0xC13F3676u, n_is_avail }, /* java/io/InputStream.available()I */
+    { 0xC1553CC8u, n_m3g_pm_setcull }, /* javax/microedition/m3g/PolygonMode.setCulling(I)V */
     { 0xC15EA453u, n_ret1 }, /* javax/microedition/lcdui/Display.isColor()Z */
     { 0xC17D4F04u, n_math_floor }, /* java/lang/Math.floor(D)D */
+    { 0xC1B96269u, n_m3g_app_setcm }, /* javax/microedition/m3g/Appearance.setCompositingMode(Ljavax/microedition/m3g/CompositingMode;)V */
     { 0xC1D89E24u, n_math_todeg }, /* java/lang/Math.toDegrees(D)D */
+    { 0xC1F92697u, n_m3g_mat_setshin }, /* javax/microedition/m3g/Material.setShininess(F)V */
     { 0xC1FAAF39u, n_vec_copyinto }, /* java/util/Vector.copyInto([Ljava/lang/Object;)V */
     { 0xC291FBA9u, n_is_read }, /* java/io/InputStream.read()I */
+    { 0xC2A1FE1Eu, n_m3g_vb_setnorm }, /* javax/microedition/m3g/VertexBuffer.setNormals(Ljavax/microedition/m3g/VertexArray;)V */
     { 0xC2EA16A4u, n_nop }, /* javax/microedition/lcdui/Canvas.<init>()V */
+    { 0xC3101DA6u, n_m3g_vb_vcnt }, /* javax/microedition/m3g/VertexBuffer.getVertexCount()I */
     { 0xC362F604u, n_nsnd_stop }, /* com/nokia/mid/sound/Sound.release()V */
     { 0xC3761B5Fu, n_dg_alpha }, /* com/nokia/mid/ui/DirectGraphics.getAlphaComponent()I */
+    { 0xC4849853u, n_timer_cancel }, /* java/util/Timer.cancel()V */
     { 0xC4923D88u, n_box_shortval }, /* java/lang/Integer.shortValue()S */
+    { 0xC49D4D7Cu, n_m3g_tr_postscale }, /* javax/microedition/m3g/Transform.postScale(FFF)V */
     { 0xC4A9E34Au, n_lm_append }, /* javax/microedition/lcdui/game/LayerManager.append(Ljavax/microedition/lcdui/game/Layer;)V */
     { 0xC4DABEFEu, n_math_max_d }, /* java/lang/Math.max(DD)D */
+    { 0xC532E6B7u, n_m3g_tr_postmul }, /* javax/microedition/m3g/Transform.postMultiply(Ljavax/microedition/m3g/Transform;)V */
     { 0xC576917Fu, n_enum_has }, /* java/util/Enumeration.hasMoreElements()Z */
     { 0xC60C3A9Du, n_nop }, /* java/io/OutputStream.flush()V */
     { 0xC618B49Au, n_cmd_prio }, /* javax/microedition/lcdui/Command.getPriority()I */
@@ -1031,44 +1357,59 @@ const JNativeEnt jr_natives[] = {
     { 0xC6FD127Fu, n_nsnd_stop }, /* com/nokia/mid/sound/Sound.stop()V */
     { 0xC74C852Du, n_form_listener }, /* javax/microedition/lcdui/Form.setItemStateListener(Ljavax/microedition/lcdui/ItemStateListener;)V */
     { 0xC75DE065u, n_rs_size }, /* javax/microedition/rms/RecordStore.getSize()I */
+    { 0xC7665B46u, n_m3g_world_init }, /* javax/microedition/m3g/World.<init>()V */
     { 0xC76C4592u, n_rs_lastmod }, /* javax/microedition/rms/RecordStore.getLastModified()J */
+    { 0xC787499Au, n_m3g_sk_init1 }, /* javax/microedition/m3g/SkinnedMesh.<init>(Ljavax/microedition/m3g/VertexBuffer;Ljavax/microedition/m3g/IndexBuffer;Ljavax/microedition/m3g/Appearance;Ljavax/microedition/m3g/Group;)V */
     { 0xC788E235u, n_vec_set }, /* java/util/Vector.setElementAt(Ljava/lang/Object;I)V */
     { 0xC94D76E9u, n_g_getgray }, /* javax/microedition/lcdui/Graphics.getGrayScale()I */
     { 0xC9FD5EACu, n_canvas_fullscreen }, /* javax/microedition/lcdui/Canvas.setFullScreenMode(Z)V */
+    { 0xCA5A122Du, n_m3g_app_setfog }, /* javax/microedition/m3g/Appearance.setFog(Ljavax/microedition/m3g/Fog;)V */
     { 0xCA5BBB81u, n_str_valueof_o }, /* java/lang/String.valueOf(Ljava/lang/Object;)Ljava/lang/String; */
     { 0xCB1C04DAu, n_g_dispcolor }, /* javax/microedition/lcdui/Graphics.getDisplayColor(I)I */
     { 0xCB2BEF21u, n_math_ceil }, /* java/lang/Math.ceil(D)D */
     { 0xCB79ABB5u, n_img_create_region }, /* javax/microedition/lcdui/Image.createImage(Ljavax/microedition/lcdui/Image;IIIII)Ljavax/microedition/lcdui/Image; */
+    { 0xCD1474A1u, n_m3g_node_getalpha }, /* javax/microedition/m3g/Node.getAlphaFactor()F */
     { 0xCD1A607Cu, n_dsp_gettitle }, /* javax/microedition/lcdui/Displayable.getTitle()Ljava/lang/String; */
     { 0xCD1C2FCFu, n_font_style }, /* javax/microedition/lcdui/Font.getStyle()I */
     { 0xCDA901E6u, n_int_parse_r }, /* java/lang/Integer.parseInt(Ljava/lang/String;I)I */
+    { 0xCDF7E6D6u, n_m3g_ac_setwt }, /* javax/microedition/m3g/AnimationController.setWeight(F)V */
     { 0xCE0C8318u, n_dos_long }, /* java/io/DataOutputStream.writeLong(J)V */
     { 0xCE3363C3u, n_retthis }, /* java/lang/String.toString()Ljava/lang/String; */
     { 0xCE804ED9u, n_nop }, /* java/util/TimeZone.<init>()V */
+    { 0xCE8F2162u, n_m3g_app_init }, /* javax/microedition/m3g/Appearance.<init>()V */
+    { 0xCF24EC5Fu, n_timer_sched_dl }, /* java/util/Timer.scheduleAtFixedRate(Ljava/util/TimerTask;Ljava/util/Date;J)V */
     { 0xCF6DB591u, n_font_charswidth }, /* javax/microedition/lcdui/Font.charsWidth([CII)I */
     { 0xD030F1A9u, n_bits_same2 }, /* java/lang/Double.longBitsToDouble(J)D */
     { 0xD064F833u, n_font_default }, /* javax/microedition/lcdui/Font.getDefaultFont()Ljavax/microedition/lcdui/Font; */
     { 0xD0E23C66u, n_ch_img }, /* javax/microedition/lcdui/ChoiceGroup.getImage(I)Ljavax/microedition/lcdui/Image; */
     { 0xD137B22Bu, n_rs_open }, /* javax/microedition/rms/RecordStore.openRecordStore(Ljava/lang/String;Z)Ljavax/microedition/rms/RecordStore; */
+    { 0xD16F426Bu, n_m3g_load_bytes }, /* javax/microedition/m3g/Loader.load([BI)[Ljavax/microedition/m3g/Object3D; */
     { 0xD1DDE717u, n_nop }, /* java/io/OutputStream.<init>()V */
     { 0xD22B6210u, n_ch_str }, /* javax/microedition/lcdui/List.getString(I)Ljava/lang/String; */
     { 0xD299368Cu, n_tl_rows }, /* javax/microedition/lcdui/game/TiledLayer.getRows()I */
     { 0xD2DAC29Bu, n_box_init_i }, /* java/lang/Integer.<init>(I)V */
+    { 0xD419472Bu, n_m3g_world_getcam }, /* javax/microedition/m3g/World.getActiveCamera()Ljavax/microedition/m3g/Camera; */
     { 0xD4563EBBu, n_tl_get_anim }, /* javax/microedition/lcdui/game/TiledLayer.getAnimatedTile(I)I */
     { 0xD5294CA2u, n_tick_set }, /* javax/microedition/lcdui/Ticker.<init>(Ljava/lang/String;)V */
     { 0xD5C27BC1u, n_lay_getx }, /* javax/microedition/lcdui/game/Layer.getX()I */
+    { 0xD607E615u, n_m3g_img2d_init_bytes }, /* javax/microedition/m3g/Image2D.<init>(III[B)V */
     { 0xD61D12F3u, n_mgr_create }, /* javax/microedition/media/Manager.createPlayer(Ljava/io/InputStream;Ljava/lang/String;)Ljavax/microedition/media/Player; */
     { 0xD6228A99u, n_canvas_keyname }, /* javax/microedition/lcdui/Canvas.getKeyName(I)Ljava/lang/String; */
     { 0xD66663DDu, n_item_getlabel }, /* javax/microedition/lcdui/Item.getLabel()Ljava/lang/String; */
     { 0xD6AF742Cu, n_alert_init }, /* javax/microedition/lcdui/Alert.<init>(Ljava/lang/String;)V */
     { 0xD6E42AE0u, n_txt_set }, /* javax/microedition/lcdui/TextField.setString(Ljava/lang/String;)V */
+    { 0xD8513C6Bu, n_m3g_cam_init }, /* javax/microedition/m3g/Camera.<init>()V */
     { 0xD93DEFE5u, n_tl_getcell }, /* javax/microedition/lcdui/game/TiledLayer.getCell(II)I */
+    { 0xD9470F12u, n_m3g_pm_setwind }, /* javax/microedition/m3g/PolygonMode.setWinding(I)V */
     { 0xD950B224u, n_ch_issel }, /* javax/microedition/lcdui/List.isSelected(I)Z */
     { 0xD9785EC5u, n_midlet_getprop }, /* javax/microedition/midlet/MIDlet.getAppProperty(Ljava/lang/String;)Ljava/lang/String; */
+    { 0xD9B11F43u, n_m3g_o3d_find }, /* javax/microedition/m3g/Object3D.find(I)Ljavax/microedition/m3g/Object3D; */
     { 0xD9C3C4CEu, n_sys_getprop }, /* java/lang/System.getProperty(Ljava/lang/String;)Ljava/lang/String; */
+    { 0xD9DD9F21u, n_m3g_img2d_h }, /* javax/microedition/m3g/Image2D.getHeight()I */
     { 0xDA376255u, n_ch_append }, /* javax/microedition/lcdui/ChoiceGroup.append(Ljava/lang/String;Ljavax/microedition/lcdui/Image;)I */
     { 0xDA59CBBDu, n_gc_init }, /* javax/microedition/lcdui/game/GameCanvas.<init>(Z)V */
     { 0xDAC3D4E3u, n_vec_removeat }, /* java/util/Vector.removeElementAt(I)V */
+    { 0xDACE7064u, n_m3g_sk_addtr }, /* javax/microedition/m3g/SkinnedMesh.addTransform(Ljavax/microedition/m3g/Node;III)V */
     { 0xDAF845DFu, n_is_skip }, /* java/io/InputStream.skip(J)J */
     { 0xDB75777Cu, n_g_setfont }, /* javax/microedition/lcdui/Graphics.setFont(Ljavax/microedition/lcdui/Font;)V */
     { 0xDB9D9DF7u, n_dg_drawpoly }, /* com/nokia/mid/ui/DirectGraphics.drawPolygon([II[IIII)V */
@@ -1076,10 +1417,14 @@ const JNativeEnt jr_natives[] = {
     { 0xDC71BAFFu, n_vec_size }, /* java/util/Vector.size()I */
     { 0xDD0CE91Fu, n_str_lidx_ci }, /* java/lang/String.lastIndexOf(II)I */
     { 0xDD319A21u, n_chr_digit }, /* java/lang/Character.digit(CI)I */
+    { 0xDDDC7715u, n_m3g_cm_init }, /* javax/microedition/m3g/CompositingMode.<init>()V */
     { 0xDE494CF3u, n_nop }, /* com/nokia/mid/ui/DeviceControl.startVibra(IJ)V */
     { 0xDECA4126u, n_canvas_gameaction }, /* javax/microedition/lcdui/Canvas.getGameAction(I)I */
+    { 0xDEFC3296u, n_ttask_cancel }, /* java/util/TimerTask.cancel()Z */
+    { 0xDF2C6501u, n_m3g_g3d_vpx }, /* javax/microedition/m3g/Graphics3D.getViewportX()I */
     { 0xDF702C94u, n_rs_getrec }, /* javax/microedition/rms/RecordStore.getRecord(I)[B */
     { 0xDFD04331u, n_str_valueof_j }, /* java/lang/String.valueOf(J)Ljava/lang/String; */
+    { 0xE0C37BA5u, n_m3g_light_setspot }, /* javax/microedition/m3g/Light.setSpotAngle(F)V */
     { 0xE0C60130u, n_vec_add }, /* java/util/Vector.addElement(Ljava/lang/Object;)V */
     { 0xE0E6BF3Eu, n_nop }, /* com/nokia/mid/ui/DeviceControl.stopVibra()V */
     { 0xE0ED5D13u, n_str_trim }, /* java/lang/String.trim()Ljava/lang/String; */
@@ -1088,6 +1433,7 @@ const JNativeEnt jr_natives[] = {
     { 0xE1D52E84u, n_box_init_i }, /* java/lang/Byte.<init>(B)V */
     { 0xE1FB99C6u, n_str_equals }, /* java/lang/String.equals(Ljava/lang/Object;)Z */
     { 0xE2045F08u, n_thw_print }, /* java/lang/Throwable.printStackTrace()V */
+    { 0xE22D5D33u, n_m3g_app_setmat }, /* javax/microedition/m3g/Appearance.setMaterial(Ljavax/microedition/m3g/Material;)V */
     { 0xE22E4A7Fu, n_img_create_rgb }, /* javax/microedition/lcdui/Image.createRGBImage([IIIZ)Ljavax/microedition/lcdui/Image; */
     { 0xE2E3CA85u, n_g_drawchar }, /* javax/microedition/lcdui/Graphics.drawChar(CIII)V */
     { 0xE30C9A34u, n_math_sin }, /* java/lang/Math.sin(D)D */
@@ -1095,6 +1441,7 @@ const JNativeEnt jr_natives[] = {
     { 0xE3763388u, n_nop }, /* javax/microedition/lcdui/List.setFont(ILjavax/microedition/lcdui/Font;)V */
     { 0xE39EF68Du, n_dsp_delcmd }, /* javax/microedition/lcdui/Displayable.removeCommand(Ljavax/microedition/lcdui/Command;)V */
     { 0xE3AB6DFDu, n_str_replace }, /* java/lang/String.replace(CC)Ljava/lang/String; */
+    { 0xE3E2401Eu, n_m3g_g3d_depthrange }, /* javax/microedition/m3g/Graphics3D.setDepthRange(FF)V */
     { 0xE42C62B7u, n_obj_hash }, /* java/lang/Object.hashCode()I */
     { 0xE4BFFC5Du, n_ii_init }, /* javax/microedition/lcdui/ImageItem.<init>(Ljava/lang/String;Ljavax/microedition/lcdui/Image;ILjava/lang/String;)V */
     { 0xE500415Fu, n_str_tochars }, /* java/lang/String.toCharArray()[C */
@@ -1108,17 +1455,23 @@ const JNativeEnt jr_natives[] = {
     { 0xE7BAC0CFu, n_img_height }, /* javax/microedition/lcdui/Image.getHeight()I */
     { 0xE7BBBBA4u, n_obj_getclass }, /* java/lang/Object.getClass()Ljava/lang/Class; */
     { 0xE80D05FEu, n_item_size }, /* javax/microedition/lcdui/Item.getMinimumWidth()I */
+    { 0xE9E7570Eu, n_m3g_o3d_getuobj }, /* javax/microedition/m3g/Object3D.getUserObject()Ljava/lang/Object; */
+    { 0xE9F8FEC5u, n_m3g_tex_setblend }, /* javax/microedition/m3g/Texture2D.setBlending(I)V */
     { 0xEA07A769u, n_rnd_init }, /* java/util/Random.<init>()V */
     { 0xEA86475Fu, n_rs_addrec }, /* javax/microedition/rms/RecordStore.addRecord([BII)I */
     { 0xEAD2B088u, n_thr_start }, /* java/lang/Thread.start()V */
     { 0xEAFAF435u, n_nop }, /* java/lang/Thread.setPriority(I)V */
+    { 0xEB08A9CDu, n_m3g_light_getint }, /* javax/microedition/m3g/Light.getIntensity()F */
     { 0xEB0DC953u, n_tick_set }, /* javax/microedition/lcdui/Ticker.setString(Ljava/lang/String;)V */
+    { 0xEB4F59A6u, n_m3g_tr_ident }, /* javax/microedition/m3g/Transform.setIdentity()V */
     { 0xEB5A17C1u, n_nop }, /* com/nokia/mid/ui/DeviceControl.flashLights(J)V */
     { 0xEB7017F2u, n_txt_setmax }, /* javax/microedition/lcdui/TextField.setMaxSize(I)I */
     { 0xEBA7B000u, n_ret0l }, /* javax/microedition/media/Player.getDuration()J */
+    { 0xEC23FB8Du, n_m3g_o3d_setuid }, /* javax/microedition/m3g/Object3D.setUserID(I)V */
     { 0xECC97DA8u, n_sp_prevfrm }, /* javax/microedition/lcdui/game/Sprite.prevFrame()V */
     { 0xED5CDF8Du, n_sys_time }, /* java/lang/System.currentTimeMillis()J */
     { 0xED9C8830u, n_sys_exit }, /* java/lang/System.exit(I)V */
+    { 0xEDEED41Fu, n_m3g_mesh_setapp }, /* javax/microedition/m3g/Mesh.setAppearance(ILjavax/microedition/m3g/Appearance;)V */
     { 0xEE618C7Fu, n_str_sub1 }, /* java/lang/String.substring(I)Ljava/lang/String; */
     { 0xEE973D89u, n_lay_setpos }, /* javax/microedition/lcdui/game/Layer.setPosition(II)V */
     { 0xEEEE6C09u, n_cmd_init }, /* javax/microedition/lcdui/Command.<init>(Ljava/lang/String;II)V */
@@ -1126,19 +1479,28 @@ const JNativeEnt jr_natives[] = {
     { 0xEF2258C1u, n_ps_println_i }, /* java/io/PrintStream.println(I)V */
     { 0xEF24CE52u, n_ii_init }, /* javax/microedition/lcdui/ImageItem.<init>(Ljava/lang/String;Ljavax/microedition/lcdui/Image;ILjava/lang/String;I)V */
     { 0xEFA226FFu, n_dg_filltri }, /* com/nokia/mid/ui/DirectGraphics.fillTriangle(IIIIIII)V */
+    { 0xEFC31C22u, n_m3g_g3d_get }, /* javax/microedition/m3g/Graphics3D.getInstance()Ljavax/microedition/m3g/Graphics3D; */
     { 0xF0884BE4u, n_str_init_biis }, /* java/lang/String.<init>([BIILjava/lang/String;)V */
     { 0xF18C9409u, n_si_get }, /* javax/microedition/lcdui/StringItem.getText()Ljava/lang/String; */
+    { 0xF1904EAAu, n_m3g_light_init }, /* javax/microedition/m3g/Light.<init>()V */
+    { 0xF1B8AB00u, n_m3g_cm_setdwr }, /* javax/microedition/m3g/CompositingMode.setDepthWriteEnable(Z)V */
     { 0xF1CAAC28u, n_ps_println_i }, /* java/io/PrintStream.println(Z)V */
     { 0xF1FC08EDu, n_nop }, /* java/lang/Thread.interrupt()V */
+    { 0xF2012A63u, n_m3g_g3d_render_vbs }, /* javax/microedition/m3g/Graphics3D.render(Ljavax/microedition/m3g/VertexBuffer;Ljavax/microedition/m3g/IndexBuffer;Ljavax/microedition/m3g/Appearance;Ljavax/microedition/m3g/Transform;I)V */
     { 0xF2BBF941u, n_dis_readfully_ii }, /* java/io/DataInputStream.readFully([BII)V */
     { 0xF34F1D7Eu, n_alert_settime }, /* javax/microedition/lcdui/Alert.setTimeout(I)V */
+    { 0xF35BB0A0u, n_m3g_grp_rem }, /* javax/microedition/m3g/Group.removeChild(Ljavax/microedition/m3g/Node;)V */
     { 0xF360BC4Du, n_tl_mk_anim }, /* javax/microedition/lcdui/game/TiledLayer.createAnimatedTile(I)I */
+    { 0xF37C1ABBu, n_m3g_load_str }, /* javax/microedition/m3g/Loader.load(Ljava/lang/String;)[Ljavax/microedition/m3g/Object3D; */
+    { 0xF3954746u, n_m3g_tr_init }, /* javax/microedition/m3g/Transform.<init>()V */
+    { 0xF3D57C60u, n_m3g_vb_setcol }, /* javax/microedition/m3g/VertexBuffer.setColors(Ljavax/microedition/m3g/VertexArray;)V */
     { 0xF3D830B8u, n_ch_selidx }, /* javax/microedition/lcdui/List.getSelectedIndex()I */
     { 0xF3E02458u, n_nop }, /* java/util/Stack.<init>()V */
     { 0xF4C9657Au, n_nop }, /* javax/microedition/lcdui/Canvas.keyRepeated(I)V */
     { 0xF4E94471u, n_txt_setmax }, /* javax/microedition/lcdui/TextBox.setMaxSize(I)I */
     { 0xF4F1ADBBu, n_box_byteval }, /* java/lang/Byte.byteValue()B */
     { 0xF5316759u, n_disp_isshown }, /* javax/microedition/lcdui/Displayable.isShown()Z */
+    { 0xF5424D8Bu, n_m3g_tr_set_tr }, /* javax/microedition/m3g/Transform.set(Ljavax/microedition/m3g/Transform;)V */
     { 0xF57E5ABCu, n_re_reset }, /* javax/microedition/rms/RecordEnumeration.reset()V */
     { 0xF5C20FE2u, n_box_init_i }, /* java/lang/Character.<init>(C)V */
     { 0xF5C47804u, n_obj_tostring }, /* java/lang/Integer.toString()Ljava/lang/String; */
@@ -1147,6 +1509,7 @@ const JNativeEnt jr_natives[] = {
     { 0xF69C4482u, n_ret1 }, /* javax/microedition/lcdui/Display.flashBacklight(I)Z */
     { 0xF727558Cu, n_str_idx_c }, /* java/lang/String.indexOf(I)I */
     { 0xF7C2D0B1u, n_math_tan }, /* java/lang/Math.tan(D)D */
+    { 0xF7DD511Fu, n_m3g_cm_setblend }, /* javax/microedition/m3g/CompositingMode.setBlending(I)V */
     { 0xF8237545u, n_sb_reverse }, /* java/lang/StringBuffer.reverse()Ljava/lang/StringBuffer; */
     { 0xF834E520u, n_dos_int }, /* java/io/DataOutputStream.writeInt(I)V */
     { 0xF84F27E6u, n_cal_after }, /* java/util/Calendar.after(Ljava/lang/Object;)Z */
@@ -1163,10 +1526,11 @@ const JNativeEnt jr_natives[] = {
     { 0xFCAE3048u, n_nop }, /* javax/microedition/lcdui/Canvas.showNotify()V */
     { 0xFCE19754u, n_int_tobin }, /* java/lang/Integer.toBinaryString(I)Ljava/lang/String; */
     { 0xFD6658F0u, n_ch_insert }, /* javax/microedition/lcdui/ChoiceGroup.insert(ILjava/lang/String;Ljavax/microedition/lcdui/Image;)V */
+    { 0xFD8F880Du, n_m3g_g3d_render_w }, /* javax/microedition/m3g/Graphics3D.render(Ljavax/microedition/m3g/World;)V */
     { 0xFDB49869u, n_rs_recsize }, /* javax/microedition/rms/RecordStore.getRecordSize(I)I */
     { 0xFE3B3BC0u, n_form_size }, /* javax/microedition/lcdui/Form.size()I */
     { 0xFE455EE1u, n_nop }, /* javax/microedition/lcdui/Item.setPreferredSize(II)V */
     { 0xFF44C49Au, n_is_close }, /* java/io/InputStream.close()V */
     { 0xFF592CE1u, n_sp_init_cp }, /* javax/microedition/lcdui/game/Sprite.<init>(Ljavax/microedition/lcdui/game/Sprite;)V */
 };
-const u32 jr_natives_cnt = 650u;
+const u32 jr_natives_cnt = 834u;

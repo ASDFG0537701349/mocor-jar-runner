@@ -671,3 +671,216 @@ n_dbl_isnan             java/lang/Double                        isNaN           
 n_bits_same             java/lang/Float                         floatToIntBits         (F)I
 n_bits_same             java/lang/Float                         intBitsToFloat         (I)F
 n_flt_isnan             java/lang/Float                         isNaN                  (F)Z
+
+# ==================== JSR-184 Mobile 3D Graphics (M3G) ====================
+# Graphics3D
+n_m3g_g3d_get           javax/microedition/m3g/Graphics3D               getInstance            ()Ljavax/microedition/m3g/Graphics3D;
+n_m3g_g3d_bind2         javax/microedition/m3g/Graphics3D               bindTarget             (Ljava/lang/Object;)V
+n_m3g_g3d_bind4         javax/microedition/m3g/Graphics3D               bindTarget             (Ljava/lang/Object;ZI)V
+n_m3g_g3d_release       javax/microedition/m3g/Graphics3D               releaseTarget          ()V
+n_m3g_g3d_setvp         javax/microedition/m3g/Graphics3D               setViewport            (IIII)V
+n_m3g_g3d_vpx           javax/microedition/m3g/Graphics3D               getViewportX           ()I
+n_m3g_g3d_vpy           javax/microedition/m3g/Graphics3D               getViewportY           ()I
+n_m3g_g3d_vpw           javax/microedition/m3g/Graphics3D               getViewportWidth       ()I
+n_m3g_g3d_vph           javax/microedition/m3g/Graphics3D               getViewportHeight      ()I
+n_m3g_g3d_depthrange    javax/microedition/m3g/Graphics3D               setDepthRange          (FF)V
+n_m3g_g3d_clear         javax/microedition/m3g/Graphics3D               clear                  (Ljavax/microedition/m3g/Background;)V
+n_m3g_g3d_setcam        javax/microedition/m3g/Graphics3D               setCamera              (Ljavax/microedition/m3g/Camera;Ljavax/microedition/m3g/Transform;)V
+n_m3g_g3d_addlight      javax/microedition/m3g/Graphics3D               addLight               (Ljavax/microedition/m3g/Light;Ljavax/microedition/m3g/Transform;)I
+n_m3g_g3d_resetlights   javax/microedition/m3g/Graphics3D               resetLights            ()V
+n_m3g_g3d_render_w      javax/microedition/m3g/Graphics3D               render                 (Ljavax/microedition/m3g/World;)V
+n_m3g_g3d_render_n      javax/microedition/m3g/Graphics3D               render                 (Ljavax/microedition/m3g/Node;Ljavax/microedition/m3g/Transform;)V
+n_m3g_g3d_render_vb     javax/microedition/m3g/Graphics3D               render                 (Ljavax/microedition/m3g/VertexBuffer;Ljavax/microedition/m3g/IndexBuffer;Ljavax/microedition/m3g/Appearance;Ljavax/microedition/m3g/Transform;)V
+n_m3g_g3d_render_vbs    javax/microedition/m3g/Graphics3D               render                 (Ljavax/microedition/m3g/VertexBuffer;Ljavax/microedition/m3g/IndexBuffer;Ljavax/microedition/m3g/Appearance;Ljavax/microedition/m3g/Transform;I)V
+n_m3g_g3d_props         javax/microedition/m3g/Graphics3D               getProperties          ()Ljava/util/Hashtable;
+
+# Transform
+n_m3g_tr_init           javax/microedition/m3g/Transform                <init>                 ()V
+n_m3g_tr_init_copy      javax/microedition/m3g/Transform                <init>                 (Ljavax/microedition/m3g/Transform;)V
+n_m3g_tr_ident          javax/microedition/m3g/Transform                setIdentity            ()V
+n_m3g_tr_set_arr        javax/microedition/m3g/Transform                set                    ([F)V
+n_m3g_tr_set_tr         javax/microedition/m3g/Transform                set                    (Ljavax/microedition/m3g/Transform;)V
+n_m3g_tr_get            javax/microedition/m3g/Transform                get                    ([F)V
+n_m3g_tr_invert         javax/microedition/m3g/Transform                invert                 ()V
+n_m3g_tr_transpose      javax/microedition/m3g/Transform                transpose              ()V
+n_m3g_tr_postmul        javax/microedition/m3g/Transform                postMultiply           (Ljavax/microedition/m3g/Transform;)V
+n_m3g_tr_postrot        javax/microedition/m3g/Transform                postRotate             (FFFF)V
+n_m3g_tr_postrotq       javax/microedition/m3g/Transform                postRotateQuat         (FFFF)V
+n_m3g_tr_postscale      javax/microedition/m3g/Transform                postScale              (FFF)V
+n_m3g_tr_posttrans      javax/microedition/m3g/Transform                postTranslate          (FFF)V
+n_m3g_tr_transform_f    javax/microedition/m3g/Transform                transform              ([F)V
+
+# Object3D
+n_m3g_o3d_setuid        javax/microedition/m3g/Object3D                 setUserID              (I)V
+n_m3g_o3d_getuid        javax/microedition/m3g/Object3D                 getUserID              ()I
+n_m3g_o3d_setuobj       javax/microedition/m3g/Object3D                 setUserObject          (Ljava/lang/Object;)V
+n_m3g_o3d_getuobj       javax/microedition/m3g/Object3D                 getUserObject          ()Ljava/lang/Object;
+n_m3g_o3d_animate       javax/microedition/m3g/Object3D                 animate                (I)I
+n_m3g_o3d_addtrack      javax/microedition/m3g/Object3D                 addAnimationTrack      (Ljavax/microedition/m3g/AnimationTrack;)V
+n_m3g_o3d_trackcnt      javax/microedition/m3g/Object3D                 getAnimationTrackCount ()I
+n_m3g_o3d_gettrack      javax/microedition/m3g/Object3D                 getAnimationTrack      (I)Ljavax/microedition/m3g/AnimationTrack;
+n_m3g_o3d_find          javax/microedition/m3g/Object3D                 find                   (I)Ljavax/microedition/m3g/Object3D;
+
+# Transformable
+n_m3g_trb_settrans      javax/microedition/m3g/Transformable            setTranslation         (FFF)V
+n_m3g_trb_trans         javax/microedition/m3g/Transformable            translate              (FFF)V
+n_m3g_trb_gettrans      javax/microedition/m3g/Transformable            getTranslation         ([F)V
+n_m3g_trb_setscale      javax/microedition/m3g/Transformable            setScale               (FFF)V
+n_m3g_trb_scale         javax/microedition/m3g/Transformable            scale                  (FFF)V
+n_m3g_trb_getscale      javax/microedition/m3g/Transformable            getScale               ([F)V
+n_m3g_trb_setorient     javax/microedition/m3g/Transformable            setOrientation         (FFFF)V
+n_m3g_trb_postrot       javax/microedition/m3g/Transformable            postRotate             (FFFF)V
+n_m3g_trb_prerot        javax/microedition/m3g/Transformable            preRotate              (FFFF)V
+n_m3g_trb_settr         javax/microedition/m3g/Transformable            setTransform           (Ljavax/microedition/m3g/Transform;)V
+n_m3g_trb_getcomp       javax/microedition/m3g/Transformable            getCompositeTransform  (Ljavax/microedition/m3g/Transform;)V
+
+# Node
+n_m3g_node_setren       javax/microedition/m3g/Node                     setRenderingEnable     (Z)V
+n_m3g_node_isren        javax/microedition/m3g/Node                     isRenderingEnabled     ()Z
+n_m3g_node_setpick      javax/microedition/m3g/Node                     setPickingEnable       (Z)V
+n_m3g_node_ispick       javax/microedition/m3g/Node                     isPickingEnabled       ()Z
+n_m3g_node_setalpha     javax/microedition/m3g/Node                     setAlphaFactor         (F)V
+n_m3g_node_getalpha     javax/microedition/m3g/Node                     getAlphaFactor         ()F
+n_m3g_node_setscope     javax/microedition/m3g/Node                     setScope               (I)V
+n_m3g_node_getscope     javax/microedition/m3g/Node                     getScope               ()I
+n_m3g_node_parent       javax/microedition/m3g/Node                     getParent              ()Ljavax/microedition/m3g/Node;
+n_m3g_node_gettrto      javax/microedition/m3g/Node                     getTransformTo         (Ljavax/microedition/m3g/Node;Ljavax/microedition/m3g/Transform;)Z
+
+# Group & World
+n_m3g_grp_init          javax/microedition/m3g/Group                    <init>                 ()V
+n_m3g_grp_add           javax/microedition/m3g/Group                    addChild               (Ljavax/microedition/m3g/Node;)V
+n_m3g_grp_rem           javax/microedition/m3g/Group                    removeChild            (Ljavax/microedition/m3g/Node;)V
+n_m3g_grp_cnt           javax/microedition/m3g/Group                    getChildCount          ()I
+n_m3g_grp_get           javax/microedition/m3g/Group                    getChild               (I)Ljavax/microedition/m3g/Node;
+n_m3g_world_init        javax/microedition/m3g/World                    <init>                 ()V
+n_m3g_world_setcam      javax/microedition/m3g/World                    setActiveCamera        (Ljavax/microedition/m3g/Camera;)V
+n_m3g_world_getcam      javax/microedition/m3g/World                    getActiveCamera        ()Ljavax/microedition/m3g/Camera;
+n_m3g_world_setbg       javax/microedition/m3g/World                    setBackground          (Ljavax/microedition/m3g/Background;)V
+n_m3g_world_getbg       javax/microedition/m3g/World                    getBackground          ()Ljavax/microedition/m3g/Background;
+
+# Camera & Light
+n_m3g_cam_init          javax/microedition/m3g/Camera                   <init>                 ()V
+n_m3g_cam_persp         javax/microedition/m3g/Camera                   setPerspective         (FFFF)V
+n_m3g_cam_parallel      javax/microedition/m3g/Camera                   setParallel            (FFFF)V
+n_m3g_cam_generic       javax/microedition/m3g/Camera                   setGeneric             (Ljavax/microedition/m3g/Transform;)V
+n_m3g_cam_getproj_tr    javax/microedition/m3g/Camera                   getProjection          (Ljavax/microedition/m3g/Transform;)I
+n_m3g_light_init        javax/microedition/m3g/Light                    <init>                 ()V
+n_m3g_light_setmode     javax/microedition/m3g/Light                    setMode                (I)V
+n_m3g_light_getmode     javax/microedition/m3g/Light                    getMode                ()I
+n_m3g_light_setcol      javax/microedition/m3g/Light                    setColor               (I)V
+n_m3g_light_getcol      javax/microedition/m3g/Light                    getColor               ()I
+n_m3g_light_setint      javax/microedition/m3g/Light                    setIntensity           (F)V
+n_m3g_light_getint      javax/microedition/m3g/Light                    getIntensity           ()F
+n_m3g_light_setatt      javax/microedition/m3g/Light                    setAttenuation         (FFF)V
+n_m3g_light_setspot     javax/microedition/m3g/Light                    setSpotAngle           (F)V
+n_m3g_light_setexp      javax/microedition/m3g/Light                    setSpotExponent        (F)V
+
+# VertexArray / VertexBuffer / IndexBuffer / TriangleStripArray
+n_m3g_va_init           javax/microedition/m3g/VertexArray              <init>                 (III)V
+n_m3g_va_set_b          javax/microedition/m3g/VertexArray              set                    (II[B)V
+n_m3g_va_set_s          javax/microedition/m3g/VertexArray              set                    (II[S)V
+n_m3g_va_vcnt           javax/microedition/m3g/VertexArray              getVertexCount         ()I
+n_m3g_vb_init           javax/microedition/m3g/VertexBuffer             <init>                 ()V
+n_m3g_vb_setpos         javax/microedition/m3g/VertexBuffer             setPositions           (Ljavax/microedition/m3g/VertexArray;F[F)V
+n_m3g_vb_setnorm        javax/microedition/m3g/VertexBuffer             setNormals             (Ljavax/microedition/m3g/VertexArray;)V
+n_m3g_vb_setcol         javax/microedition/m3g/VertexBuffer             setColors              (Ljavax/microedition/m3g/VertexArray;)V
+n_m3g_vb_setdefc        javax/microedition/m3g/VertexBuffer             setDefaultColor        (I)V
+n_m3g_vb_settex         javax/microedition/m3g/VertexBuffer             setTexCoords           (ILjavax/microedition/m3g/VertexArray;F[F)V
+n_m3g_vb_vcnt           javax/microedition/m3g/VertexBuffer             getVertexCount         ()I
+n_m3g_tsa_init_exp      javax/microedition/m3g/TriangleStripArray       <init>                 ([I[I)V
+n_m3g_tsa_init_imp      javax/microedition/m3g/TriangleStripArray       <init>                 (I[I)V
+n_m3g_ib_cnt            javax/microedition/m3g/IndexBuffer              getIndexCount          ()I
+
+# Appearance / Material / PolygonMode / CompositingMode / Background
+n_m3g_app_init          javax/microedition/m3g/Appearance               <init>                 ()V
+n_m3g_app_setmat        javax/microedition/m3g/Appearance               setMaterial            (Ljavax/microedition/m3g/Material;)V
+n_m3g_app_getmat        javax/microedition/m3g/Appearance               getMaterial            ()Ljavax/microedition/m3g/Material;
+n_m3g_app_setpm         javax/microedition/m3g/Appearance               setPolygonMode         (Ljavax/microedition/m3g/PolygonMode;)V
+n_m3g_app_getpm         javax/microedition/m3g/Appearance               getPolygonMode         ()Ljavax/microedition/m3g/PolygonMode;
+n_m3g_app_setcm         javax/microedition/m3g/Appearance               setCompositingMode     (Ljavax/microedition/m3g/CompositingMode;)V
+n_m3g_app_getcm         javax/microedition/m3g/Appearance               getCompositingMode     ()Ljavax/microedition/m3g/CompositingMode;
+n_m3g_app_setfog        javax/microedition/m3g/Appearance               setFog                 (Ljavax/microedition/m3g/Fog;)V
+n_m3g_app_settex        javax/microedition/m3g/Appearance               setTexture             (ILjavax/microedition/m3g/Texture2D;)V
+n_m3g_app_gettex        javax/microedition/m3g/Appearance               getTexture             (I)Ljavax/microedition/m3g/Texture2D;
+n_m3g_app_setlay        javax/microedition/m3g/Appearance               setLayer               (I)V
+n_m3g_mat_init          javax/microedition/m3g/Material                 <init>                 ()V
+n_m3g_mat_setcol        javax/microedition/m3g/Material                 setColor               (II)V
+n_m3g_mat_getcol        javax/microedition/m3g/Material                 getColor               (I)I
+n_m3g_mat_setshin       javax/microedition/m3g/Material                 setShininess           (F)V
+n_m3g_mat_setvct        javax/microedition/m3g/Material                 setVertexColorTrackingEnable (Z)V
+n_m3g_pm_init           javax/microedition/m3g/PolygonMode              <init>                 ()V
+n_m3g_pm_setcull        javax/microedition/m3g/PolygonMode              setCulling             (I)V
+n_m3g_pm_setwind        javax/microedition/m3g/PolygonMode              setWinding             (I)V
+n_m3g_pm_setshade       javax/microedition/m3g/PolygonMode              setShading             (I)V
+n_m3g_pm_set2side       javax/microedition/m3g/PolygonMode              setTwoSidedLightingEnable (Z)V
+n_m3g_pm_setpersp       javax/microedition/m3g/PolygonMode              setPerspectiveCorrectionEnable (Z)V
+n_m3g_cm_init           javax/microedition/m3g/CompositingMode          <init>                 ()V
+n_m3g_cm_setblend       javax/microedition/m3g/CompositingMode          setBlending            (I)V
+n_m3g_cm_setathr        javax/microedition/m3g/CompositingMode          setAlphaThreshold      (F)V
+n_m3g_cm_setdtest       javax/microedition/m3g/CompositingMode          setDepthTestEnable     (Z)V
+n_m3g_cm_setdwr         javax/microedition/m3g/CompositingMode          setDepthWriteEnable    (Z)V
+n_m3g_cm_setcwr         javax/microedition/m3g/CompositingMode          setColorWriteEnable    (Z)V
+n_m3g_bg_init           javax/microedition/m3g/Background               <init>                 ()V
+n_m3g_bg_setcol         javax/microedition/m3g/Background               setColor               (I)V
+n_m3g_bg_getcol         javax/microedition/m3g/Background               getColor               ()I
+n_m3g_bg_setimg         javax/microedition/m3g/Background               setImage               (Ljavax/microedition/m3g/Image2D;)V
+n_m3g_bg_setcc          javax/microedition/m3g/Background               setColorClearEnable    (Z)V
+n_m3g_bg_setdc          javax/microedition/m3g/Background               setDepthClearEnable    (Z)V
+
+# Image2D / Texture2D
+n_m3g_img2d_init_obj    javax/microedition/m3g/Image2D                  <init>                 (ILjava/lang/Object;)V
+n_m3g_img2d_init_wh     javax/microedition/m3g/Image2D                  <init>                 (III)V
+n_m3g_img2d_init_bytes  javax/microedition/m3g/Image2D                  <init>                 (III[B)V
+n_m3g_img2d_w           javax/microedition/m3g/Image2D                  getWidth               ()I
+n_m3g_img2d_h           javax/microedition/m3g/Image2D                  getHeight              ()I
+n_m3g_tex_init          javax/microedition/m3g/Texture2D                <init>                 (Ljavax/microedition/m3g/Image2D;)V
+n_m3g_tex_setwrap       javax/microedition/m3g/Texture2D                setWrapping            (II)V
+n_m3g_tex_setfilt       javax/microedition/m3g/Texture2D                setFiltering           (II)V
+n_m3g_tex_setblend      javax/microedition/m3g/Texture2D                setBlending            (I)V
+n_m3g_tex_setimg        javax/microedition/m3g/Texture2D                setImage               (Ljavax/microedition/m3g/Image2D;)V
+n_m3g_tex_getimg        javax/microedition/m3g/Texture2D                getImage               ()Ljavax/microedition/m3g/Image2D;
+
+# Mesh / SkinnedMesh
+n_m3g_mesh_init1        javax/microedition/m3g/Mesh                     <init>                 (Ljavax/microedition/m3g/VertexBuffer;Ljavax/microedition/m3g/IndexBuffer;Ljavax/microedition/m3g/Appearance;)V
+n_m3g_mesh_init_arr     javax/microedition/m3g/Mesh                     <init>                 (Ljavax/microedition/m3g/VertexBuffer;[Ljavax/microedition/m3g/IndexBuffer;[Ljavax/microedition/m3g/Appearance;)V
+n_m3g_mesh_getvb        javax/microedition/m3g/Mesh                     getVertexBuffer        ()Ljavax/microedition/m3g/VertexBuffer;
+n_m3g_mesh_subcnt       javax/microedition/m3g/Mesh                     getSubmeshCount        ()I
+n_m3g_mesh_getib        javax/microedition/m3g/Mesh                     getIndexBuffer         (I)Ljavax/microedition/m3g/IndexBuffer;
+n_m3g_mesh_getapp       javax/microedition/m3g/Mesh                     getAppearance          (I)Ljavax/microedition/m3g/Appearance;
+n_m3g_mesh_setapp       javax/microedition/m3g/Mesh                     setAppearance          (ILjavax/microedition/m3g/Appearance;)V
+n_m3g_sk_init1          javax/microedition/m3g/SkinnedMesh              <init>                 (Ljavax/microedition/m3g/VertexBuffer;Ljavax/microedition/m3g/IndexBuffer;Ljavax/microedition/m3g/Appearance;Ljavax/microedition/m3g/Group;)V
+n_m3g_sk_addtr          javax/microedition/m3g/SkinnedMesh              addTransform           (Ljavax/microedition/m3g/Node;III)V
+n_m3g_sk_getskel        javax/microedition/m3g/SkinnedMesh              getSkeleton            ()Ljavax/microedition/m3g/Group;
+
+# AnimationController / KeyframeSequence / AnimationTrack
+n_m3g_ac_init           javax/microedition/m3g/AnimationController      <init>                 ()V
+n_m3g_ac_setspd         javax/microedition/m3g/AnimationController      setSpeed               (FI)V
+n_m3g_ac_setpos         javax/microedition/m3g/AnimationController      setPosition            (FI)V
+n_m3g_ac_setwt          javax/microedition/m3g/AnimationController      setWeight              (F)V
+n_m3g_ac_setact         javax/microedition/m3g/AnimationController      setActiveInterval      (II)V
+n_m3g_kf_init           javax/microedition/m3g/KeyframeSequence         <init>                 (III)V
+n_m3g_kf_setkf          javax/microedition/m3g/KeyframeSequence         setKeyframe            (II[F)V
+n_m3g_kf_setdur         javax/microedition/m3g/KeyframeSequence         setDuration            (I)V
+n_m3g_kf_setrep         javax/microedition/m3g/KeyframeSequence         setRepeatMode          (I)V
+n_m3g_kf_setval         javax/microedition/m3g/KeyframeSequence         setValidRange          (II)V
+n_m3g_at_init           javax/microedition/m3g/AnimationTrack           <init>                 (Ljavax/microedition/m3g/KeyframeSequence;I)V
+n_m3g_at_setctrl        javax/microedition/m3g/AnimationTrack           setController          (Ljavax/microedition/m3g/AnimationController;)V
+n_m3g_at_getctrl        javax/microedition/m3g/AnimationTrack           getController          ()Ljavax/microedition/m3g/AnimationController;
+n_m3g_at_getseq         javax/microedition/m3g/AnimationTrack           getKeyframeSequence    ()Ljavax/microedition/m3g/KeyframeSequence;
+
+# Loader
+n_m3g_load_str          javax/microedition/m3g/Loader                   load                   (Ljava/lang/String;)[Ljavax/microedition/m3g/Object3D;
+n_m3g_load_bytes        javax/microedition/m3g/Loader                   load                   ([BI)[Ljavax/microedition/m3g/Object3D;
+
+# Timer / TimerTask
+n_nop                   java/util/Timer                         <init>                 ()V
+n_timer_cancel          java/util/Timer                         cancel                 ()V
+n_timer_sched_l         java/util/Timer                         schedule               (Ljava/util/TimerTask;J)V
+n_timer_sched_ll        java/util/Timer                         schedule               (Ljava/util/TimerTask;JJ)V
+n_timer_sched_d         java/util/Timer                         schedule               (Ljava/util/TimerTask;Ljava/util/Date;)V
+n_timer_sched_dl        java/util/Timer                         schedule               (Ljava/util/TimerTask;Ljava/util/Date;J)V
+n_timer_sched_ll        java/util/Timer                         scheduleAtFixedRate    (Ljava/util/TimerTask;JJ)V
+n_timer_sched_dl        java/util/Timer                         scheduleAtFixedRate    (Ljava/util/TimerTask;Ljava/util/Date;J)V
+n_nop                   java/util/TimerTask                     <init>                 ()V
+n_ttask_cancel          java/util/TimerTask                     cancel                 ()Z
+n_ttask_time            java/util/TimerTask                     scheduledExecutionTime ()J
